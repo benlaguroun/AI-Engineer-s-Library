@@ -1148,6 +1148,28 @@ article.lesson .unlock-vols { grid-template-columns: repeat(auto-fill, minmax(22
 .of-why { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .sj-out { margin-top: 8px; }
 
+/* Volume 9 */
+.fo-bars { display: grid; gap: 4px; margin: 10px 0; }
+.fo-row { display: grid; grid-template-columns: 80px 1fr 80px; gap: 8px; align-items: center; font-size: 13px; }
+.fo-track { position: relative; height: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fo-bar { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+.fo-bar.ok { background: #2E9E5B; } .fo-bar.to { background: #E5A73F; } .fo-bar.err { background: #D9534F; }
+.fo-ms { font: 12px var(--mono); color: var(--muted); text-align: right; }
+.a2a-out { display: grid; gap: 8px; margin-top: 10px; }
+.a2a-state { display: inline-block; font: 12px var(--mono); padding: 2px 8px; border-radius: 999px; margin: 2px 0 6px; background: var(--paper); border: 1px solid var(--line); }
+.a2a-state.s-completed { border-color: #2E9E5B; color: #2E9E5B; } .a2a-state.s-required { border-color: #E5A73F; color: #B7791F; } .a2a-state.s-rejected { border-color: #D9534F; color: #D9534F; }
+.tc-out { margin-top: 10px; }
+.tr-tree { margin: 10px 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--paper); overflow-x: auto; }
+.tr-row { display: grid; grid-template-columns: minmax(150px, 1.4fr) 1fr minmax(90px, auto); gap: 8px; align-items: center; font: 12px/1.7 var(--mono); }
+.tr-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.tr-bar span { display: block; height: 100%; background: var(--accent); }
+.tr-ms { color: var(--muted); white-space: nowrap; }
+ul.checklist { list-style: none; padding-left: 0; }
+ul.checklist li { padding-left: 28px; position: relative; margin: 6px 0; }
+ul.checklist li::before { content: "\2610"; position: absolute; left: 4px; color: var(--accent); }
+@media (max-width: 520px) { .fo-row { grid-template-columns: 64px 1fr 64px; } .tr-row { grid-template-columns: 1fr; gap: 2px; } }
+
 </style>
 </head>
 <body>
@@ -3735,6 +3757,22 @@ const BOOK8_LESSONS = [
 ];
 </script>
 <script>
+/* book9.js */
+/* Volume 9: outline only. The lessons are in the full edition. */
+const BOOK9_LESSONS = [
+  { id: 'b9-l1', title: 'Why several agents', minutes: 20, summary: 'When one agent is not enough and when it is: what the published evidence says about multi-agent gains and their token cost, the real reasons to split work (context, parallelism, isolation of tools), why multi-agent systems fail, and a decision checklist for Atlas', locked: true },
+  { id: 'b9-l2', title: 'Orchestration patterns', minutes: 22, summary: 'The shapes multi-agent systems take: chains, routers and handoffs, supervisor and workers, parallel fan-out, evaluator and optimiser, and the networks to avoid; who holds control in each, how information flows, and how to choose one for a task', locked: true },
+  { id: 'b9-l3', title: 'Supervisor and workers', minutes: 26, summary: 'Atlas\u2019s concierge as a supervisor: workers as agents behind tools, narrow tools and cheaper models per worker, delegation messages that stand alone, summaries as the only thing that comes back, parallel delegation in one step, budgets per run, and a recorded run with a partner agent', locked: true },
+  { id: 'b9-l4', title: 'Handoffs between agents', minutes: 22, summary: 'Passing a whole conversation to a specialist: triage with structured output, a handoff note instead of the full history, what the specialist receives, handing back, avoiding loops between agents, and telling the guest what is happening', locked: true },
+  { id: 'b9-l5', title: 'Parallel agents', minutes: 22, summary: 'Running agents at the same time: fan-out and merge, concurrency limits, per-branch timeouts with abort signals, partial results instead of all-or-nothing, the slowest-branch problem, and a recorded overflow search across four partner guesthouses', locked: true },
+  { id: 'b9-l6', title: 'Shared state and memory', minutes: 22, summary: 'How agents in one run share information: messages versus a shared state, an owner for every slot, versions to catch stale writes, giving each agent only the slots it needs, and what belongs in long-term memory across runs', locked: true },
+  { id: 'b9-l7', title: 'Agent-to-agent communication', minutes: 28, summary: 'Talking to another organisation\u2019s agent with the A2A protocol: how A2A relates to MCP, Agent Cards and discovery, messages, parts and tasks with their states, a real partner agent and client in TypeScript, recorded results, and the security of trusting a remote agent', locked: true },
+  { id: 'b9-l8', title: 'Cost and latency control', minutes: 22, summary: 'Keeping a team of agents affordable and fast: a ledger per run, budgets checked before delegating, where the money actually goes (the recorded run), cheaper models for workers, fewer and larger delegations, caching, parallelism for time, and limits on depth and fan-out', locked: true },
+  { id: 'b9-l9', title: 'Failure handling', minutes: 24, summary: 'How multi-agent runs fail and how to contain it: the MAST failure categories, retrying only transient errors, circuit breakers for partners, checking worker reports with schemas, depth guards, fallbacks that return honest partial answers, and verification before the guest sees anything', locked: true },
+  { id: 'b9-l10', title: 'Observing multi-agent runs', minutes: 24, summary: 'Seeing what a team of agents did: OpenTelemetry traces from the AI SDK, naming agents with functionId, why a context manager is needed for nested spans, reading a real trace tree, what to record and what to keep out of traces, and the Volume 9 checklist', locked: true }
+];
+</script>
+<script>
 /* app.js */
 /* ============ Library data ============ */
 /* A volume's lessons come from src/bookN.js. Volumes without a file yet show their planned chapters. */
@@ -4134,9 +4172,10 @@ const PRACTICE_TABS = [
   ['simexplore', 'Meaning map'], ['metrics', 'Similarity'], ['hnswrecall', 'Index trade-offs'], ['rrf', 'Rank fusion'], ['searchmetrics', 'Search metrics'],
   ['ragcost', 'RAG or long prompt'], ['chunker', 'Chunking'], ['packer', 'Context packing'], ['grounding', 'Check citations'], ['ragdiagnose', 'Diagnose RAG'],
   ['loopsim', 'Agent loop'], ['tooldesign', 'Tool design'], ['budgetcalc', 'Agent cost'], ['approvalpolicy', 'Who approves?'], ['agentornot', 'Agent or not?'],
-  ['mcpmsg', 'MCP messages'], ['primitivepick', 'Tool, resource or prompt?'], ['oauthflow', 'MCP OAuth flow'], ['poisonspot', 'Spot tool poisoning'], ['serverjson', 'server.json checker']
+  ['mcpmsg', 'MCP messages'], ['primitivepick', 'Tool, resource or prompt?'], ['oauthflow', 'MCP OAuth flow'], ['poisonspot', 'Spot tool poisoning'], ['serverjson', 'server.json checker'],
+  ['patternpick', 'Which pattern fits?'], ['fanoutsim', 'Fan-out simulator'], ['a2atask', 'A2A exchange'], ['teamcost', 'Team cost per request'], ['failmode', 'Multi-agent failures'], ['tracereader', 'Read a trace']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose', 'loopsim', 'tooldesign', 'budgetcalc', 'approvalpolicy', 'agentornot', 'mcpmsg', 'primitivepick', 'oauthflow', 'poisonspot', 'serverjson'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose', 'loopsim', 'tooldesign', 'budgetcalc', 'approvalpolicy', 'agentornot', 'mcpmsg', 'primitivepick', 'oauthflow', 'poisonspot', 'serverjson', 'patternpick', 'fanoutsim', 'a2atask', 'teamcost', 'failmode', 'tracereader'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4212,6 +4251,12 @@ function initWidgets(root) {
     if (t === 'oauthflow') oauthFlowWidget(w);
     if (t === 'poisonspot') poisonSpotWidget(w);
     if (t === 'serverjson') serverJsonWidget(w);
+    if (t === 'patternpick') patternPickWidget(w);
+    if (t === 'fanoutsim') fanOutSimWidget(w);
+    if (t === 'a2atask') a2aTaskWidget(w);
+    if (t === 'teamcost') teamCostWidget(w);
+    if (t === 'failmode') failModeWidget(w);
+    if (t === 'tracereader') traceReaderWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -5523,6 +5568,170 @@ function serverJsonWidget(w) {
   $$('input, textarea', w).forEach(el => el.addEventListener('input', draw));
   draw();
 }
+/* ============ Volume 9 tools ============ */
+
+/* Which orchestration pattern fits? */
+const PAT_OPTS = ['Chain (workflow)', 'Router / handoff', 'Supervisor and workers', 'Parallel fan-out', 'Evaluator and optimiser', 'One agent is enough'];
+const PAT_DRILL = [
+  { c: ['Every review: translate to English, classify the topic, store the result.'], a: 0, why: 'The steps are known and fixed: a chain in code, with a model call in some steps.' },
+  { c: ['Each incoming guest message goes to bookings, complaints or information,', 'and that specialist then talks to the guest.'], a: 1, why: 'One decision about who handles the conversation, then control moves: a router with a handoff.' },
+  { c: ['"Family of five, 20 March: rooms? is the hammam OK for kids? and a tour on the 21st?"'], a: 2, why: 'Several independent sub-tasks decided at run time, combined into one reply: a supervisor delegating to workers.' },
+  { c: ['Dar Lina is full: ask eight partner guesthouses whether they have a room for these dates.'], a: 3, why: 'The same independent task many times: fan out with a concurrency limit and per-branch timeouts, then merge.' },
+  { c: ['Draft a welcome message, check it against the house rules for wrong times or prices,', 'and revise until it passes, at most three rounds.'], a: 4, why: 'Produce, check against clear criteria, revise, with a round limit.' },
+  { c: ['"What time is breakfast?"'], a: 5, why: 'One lookup and one sentence. Several agents would cost many times more for no gain.' },
+  { c: ['Weekly owner report: summarise 200 reviews, 90 bookings and 300 messages,', 'each source in its own context, then write one report.'], a: 2, why: 'Large independent reads that should not share one context: workers summarise, the supervisor writes. Fan-out inside a worker is fine too.' },
+  { c: ['Cancel booking DL-1041 after the guest confirms.'], a: 5, why: 'One write with an approval (Volume 7). Splitting it across agents only adds places for the approval to be lost.' }
+];
+function patternPickWidget(w) {
+  mcDrill(w, 'patternpick', 'Which pattern fits?', 'For each task, choose the simplest orchestration pattern that does the job (Lesson 9.2).', PAT_DRILL,
+    it => ({ ask: 'Pattern:', opts: PAT_OPTS.map(esc), a: it.a }));
+}
+
+/* Fan-out simulator: time and cost of asking partners in parallel */
+function fanOutSimWidget(w) {
+  const id = uid('fo');
+  w.innerHTML = '<h4>Fan-out simulator</h4><p class="hint">Partners answer after random delays (300\u20132,500 ms); about 1 in 8 fails at once. Each branch costs the same tokens wherever it runs. Change the settings and run it.</p>' +
+    '<div class="cf-grid">' +
+    field(id + 'n', 'Partners', '<input id="' + id + 'n" type="number" min="1" max="20" value="6">') +
+    field(id + 'c', 'Concurrency', '<input id="' + id + 'c" type="number" min="1" max="20" value="3">') +
+    field(id + 't', 'Timeout per branch (ms)', '<input id="' + id + 't" type="number" min="200" max="5000" step="100" value="1500">') +
+    field(id + 'd', 'Cost per branch ($)', '<input id="' + id + 'd" type="number" min="0" step="0.0001" value="0.0005">') +
+    '</div><div class="row-btns"><button type="button" class="btn primary" data-run>Run</button></div><div class="fo-out" aria-live="polite"></div>';
+  const run = () => {
+    const n = Math.max(1, Math.min(20, +$('#' + id + 'n').value || 1)), c = Math.max(1, Math.min(20, +$('#' + id + 'c').value || 1));
+    const to = Math.max(200, +$('#' + id + 't').value || 1500), cost = Math.max(0, +$('#' + id + 'd').value || 0);
+    const items = Array.from({ length: n }, (_, k) => {
+      const fail = Math.random() < 0.125, d = fail ? 5 : 300 + Math.round(Math.random() * 2200);
+      return { name: 'Partner ' + (k + 1), d, fail, dur: fail ? 5 : Math.min(d, to), timedOut: !fail && d > to };
+    });
+    const lanes = Array(c).fill(0); let seq = 0;
+    items.forEach(it => { const l = lanes.indexOf(Math.min(...lanes)); it.start = lanes[l]; lanes[l] += it.dur; seq += it.dur; });
+    const wall = Math.max(...lanes), max = Math.max(wall, 1);
+    const ok = items.filter(i => !i.fail && !i.timedOut).length;
+    $('.fo-out', w).innerHTML = '<div class="fo-bars">' + items.map(it => '<div class="fo-row"><span class="fo-name">' + esc(it.name) + '</span><span class="fo-track"><span class="fo-bar ' + (it.fail ? 'err' : it.timedOut ? 'to' : 'ok') + '" style="left:' + (it.start / max * 100).toFixed(1) + '%;width:' + Math.max(1, it.dur / max * 100).toFixed(1) + '%"></span></span><span class="fo-ms">' + (it.fail ? 'failed' : it.timedOut ? 'timed out' : it.dur + ' ms') + '</span></div>').join('') + '</div>' +
+      '<p class="mf-verdict ok">Wall time ' + wall.toLocaleString() + ' ms with concurrency ' + c + ' \u00b7 one after another: ' + seq.toLocaleString() + ' ms.</p>' +
+      '<p class="mf-verdict ' + (ok === n ? 'ok' : 'warn') + '">' + ok + ' of ' + n + ' answered; ' + (n - ok) + ' returned as failures, so the guest still gets a partial answer.</p>' +
+      '<p class="mf-verdict">Cost about $' + (n * cost).toFixed(4) + ' either way: parallel buys time, not money. Branches that time out still cost what they used before the abort.</p>';
+  };
+  $('[data-run]', w).addEventListener('click', run);
+  run();
+}
+
+/* A2A exchange explorer (recorded from the course build's partner agent, shortened) */
+const A2A_CASES = [
+  { label: '5 people, morning', state: 'TASK_STATE_COMPLETED', next: 'Read the offer artifact, check it with a schema, and offer it to the guest. Holding or booking needs the guest\u2019s approval.',
+    req: { jsonrpc: '2.0', id: 1, method: 'SendMessage', params: { message: { messageId: 'm-1', role: 'ROLE_USER', parts: [{ data: { date: '2027-03-21', partOfDay: 'morning', people: 5 } }], metadata: { requestedBy: 'atlas:dar-lina' } } } },
+    res: { task: { id: '5febc4fb-\u2026', contextId: 'c-\u2026', status: { state: 'TASK_STATE_COMPLETED', message: { role: 'ROLE_AGENT', parts: [{ text: 'Offer: Medina highlights, 3 hours at 09:30, 750 MAD.' }] } }, artifacts: [{ name: 'offer', parts: [{ data: { tour: 'Medina highlights, 3 hours', date: '2027-03-21', start: '09:30', people: 5, priceMAD: 750, holdUntil: '2027-03-21T08:00' } }] }] } } },
+  { label: 'people missing', state: 'TASK_STATE_INPUT_REQUIRED', next: 'Ask the guest how many people, then send a new message carrying this task\u2019s id so the partner continues the same task.',
+    req: { jsonrpc: '2.0', id: 2, method: 'SendMessage', params: { message: { messageId: 'm-2', role: 'ROLE_USER', parts: [{ data: { date: '2027-03-21', partOfDay: 'morning' } }] } } },
+    res: { task: { id: 'ce118061-\u2026', status: { state: 'TASK_STATE_INPUT_REQUIRED', message: { role: 'ROLE_AGENT', parts: [{ text: 'Please send date (YYYY-MM-DD) and number of people.' }] } } } } },
+  { label: '15 people', state: 'TASK_STATE_REJECTED', next: 'Tell the guest the tour company takes groups over 12 by phone only, and offer reception\u2019s help or two smaller groups.',
+    req: { jsonrpc: '2.0', id: 3, method: 'SendMessage', params: { message: { messageId: 'm-3', role: 'ROLE_USER', parts: [{ data: { date: '2027-03-21', partOfDay: 'afternoon', people: 15 } }] } } },
+    res: { task: { id: '51ba8a05-\u2026', status: { state: 'TASK_STATE_REJECTED', message: { role: 'ROLE_AGENT', parts: [{ text: 'Groups over 12 need a private booking by phone.' }] } } } } }
+];
+function a2aTaskWidget(w) {
+  w.innerHTML = '<h4>A2A: one request, three outcomes</h4><p class="hint">Atlas asks Medina Walks\u2019 agent for a tour. First it reads the Agent Card at <code>/.well-known/agent-card.json</code>, then sends a message with a data part. Pick a request.</p>' +
+    '<div class="row-btns a2a-pick">' + A2A_CASES.map((c, k) => '<button type="button" class="btn' + (k ? '' : ' primary') + '" data-k="' + k + '">' + esc(c.label) + '</button>').join('') + '</div><div class="a2a-out" aria-live="polite"></div>';
+  const draw = k => {
+    const c = A2A_CASES[k];
+    $$('.a2a-pick .btn', w).forEach((b, i) => b.classList.toggle('primary', i === k));
+    $('.a2a-out', w).innerHTML = '<div class="ls-row ls-call"><b>Atlas \u2192 partner</b><pre class="mm-pre">' + esc(JSON.stringify(c.req, null, 2)) + '</pre></div>' +
+      '<div class="ls-row ls-res"><b>Partner \u2192 Atlas</b> <span class="a2a-state s-' + c.state.split('_').pop().toLowerCase() + '">' + esc(c.state) + '</span><pre class="mm-pre">' + esc(JSON.stringify(c.res, null, 2)) + '</pre></div>' +
+      '<p class="mf-verdict ok"><b>What Atlas does next:</b> ' + esc(c.next) + '</p>';
+  };
+  $$('.a2a-pick .btn', w).forEach(b => b.addEventListener('click', () => draw(+b.dataset.k)));
+  draw(0);
+}
+
+/* Team cost calculator */
+const TEAM_PRICES = { 'Sonnet 5.6 ($2 / $10)': [2, 10], 'Haiku 5.5 ($0.10 / $0.50)': [0.1, 0.5], 'GPT-6 Luna ($0.10 / $0.50)': [0.1, 0.5] };
+function teamCostWidget(w) {
+  const id = uid('tc'), opts = sel => Object.keys(TEAM_PRICES).map(k => '<option' + (k === sel ? ' selected' : '') + '>' + esc(k) + '</option>').join('');
+  const m = Object.keys(TEAM_PRICES);
+  w.innerHTML = '<h4>Team cost per request</h4><p class="hint">Defaults are the recorded family-of-five run. Prices per million tokens, December 2026. The supervisor re-reads every summary on its later steps.</p>' +
+    '<div class="cf-grid">' +
+    field(id + 'sm', 'Supervisor model', '<select id="' + id + 'sm">' + opts(m[0]) + '</select>') +
+    field(id + 'ss', 'Supervisor steps', '<input id="' + id + 'ss" type="number" min="1" max="10" value="2">') +
+    field(id + 'si', 'Supervisor input per step (tokens)', '<input id="' + id + 'si" type="number" min="0" step="100" value="2500">') +
+    field(id + 'wm', 'Worker model', '<select id="' + id + 'wm">' + opts(m[1]) + '</select>') +
+    field(id + 'wn', 'Workers per request', '<input id="' + id + 'wn" type="number" min="0" max="10" value="2">') +
+    field(id + 'wt', 'Tokens per worker', '<input id="' + id + 'wt" type="number" min="0" step="100" value="2750">') +
+    field(id + 'su', 'Summary length (tokens)', '<input id="' + id + 'su" type="number" min="0" step="50" value="300">') +
+    field(id + 'rq', 'Requests per month', '<input id="' + id + 'rq" type="number" min="0" step="100" value="3000">') +
+    '</div><div class="tc-out" aria-live="polite"></div>';
+  const draw = () => {
+    const v = k => Math.max(0, +$('#' + id + k).value || 0);
+    const [spi, spo] = TEAM_PRICES[$('#' + id + 'sm').value], [wpi, wpo] = TEAM_PRICES[$('#' + id + 'wm').value];
+    const steps = Math.max(1, v('ss')), wn = v('wn');
+    // supervisor: each step after the first also reads all summaries; about 170 output tokens per step
+    const supIn = steps * v('si') + (steps - 1) * wn * v('su'), supOut = steps * 170;
+    const sup = (supIn * spi + supOut * spo) / 1e6;
+    const wIn = v('wt') * 0.9, wOut = v('wt') * 0.1, wk = wn * (wIn * wpi + wOut * wpo) / 1e6;
+    const tot = sup + wk, share = tot ? sup / tot * 100 : 0;
+    $('.tc-out', w).innerHTML = '<div class="tbl"><table class="t"><thead><tr><th></th><th>Tokens</th><th>Per request</th><th>Per month</th></tr></thead><tbody>' +
+      '<tr><td>Supervisor</td><td>' + Math.round(supIn + supOut).toLocaleString() + '</td><td>$' + sup.toFixed(5) + '</td><td>$' + (sup * v('rq')).toFixed(2) + '</td></tr>' +
+      '<tr><td>Workers (' + wn + ')</td><td>' + Math.round(wn * v('wt')).toLocaleString() + '</td><td>$' + wk.toFixed(5) + '</td><td>$' + (wk * v('rq')).toFixed(2) + '</td></tr>' +
+      '<tr><td><b>Total</b></td><td>' + Math.round(supIn + supOut + wn * v('wt')).toLocaleString() + '</td><td><b>$' + tot.toFixed(5) + '</b></td><td><b>$' + (tot * v('rq')).toFixed(2) + '</b></td></tr></tbody></table></div>' +
+      '<p class="mf-verdict ' + (share > 80 ? 'warn' : 'ok') + '">The supervisor is ' + share.toFixed(0) + '% of the cost.' + (share > 80 ? ' Levers: fewer steps, shorter summaries, caching its stable prompt, or a smaller supervisor model if evaluations allow.' : '') + '</p>';
+  };
+  $$('input, select', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Classify multi-agent failures (MAST categories) */
+const FAIL_OPTS = ['System design issue', 'Inter-agent misalignment', 'Task verification', 'Ordinary infrastructure failure'];
+const FAIL_DRILL = [
+  { c: ['The guide worker starts quoting room prices it was never asked about.'], a: 0, why: 'Disobeying its role: a design issue. Narrow tools and instructions keep a worker in its lane.' },
+  { c: ['The rooms worker found no single room for five,', 'but its summary only says "Checked availability."'], a: 1, why: 'Withholding information from the supervisor: inter-agent misalignment. Ask for facts, including what was not found.' },
+  { c: ['The concierge tells the guest the tour is booked;', 'the partner\u2019s task only contained an offer.'], a: 2, why: 'No or incorrect verification: check the reply against what tools actually returned before sending it.' },
+  { c: ['The tour partner returns 503 for an hour.'], a: 3, why: 'An ordinary dependency failure: retries for transient errors, then a circuit breaker and a fallback.' },
+  { c: ['The supervisor delegates the same rooms task three times in a row.'], a: 0, why: 'Step repetition, a design issue. Clear summaries and a code check against identical delegations stop it.' },
+  { c: ['The complaints agent asks the guest for their booking reference,', 'which was already in the handoff note.'], a: 1, why: 'Ignoring another agent\u2019s input: inter-agent misalignment.' },
+  { c: ['The supervisor answers after the first worker returns,', 'without waiting for the guide worker\u2019s hammam answer.'], a: 2, why: 'Premature termination: the run stopped before the task was complete.' },
+  { c: ['The triage and bookings agents hand the conversation', 'back and forth five times.'], a: 0, why: 'No clear termination or ownership: a design issue. Count handoffs and end with a human.' }
+];
+function failModeWidget(w) {
+  mcDrill(w, 'failmode', 'Which kind of failure?', 'Classify each failure with the MAST categories from Lesson 9.9, or as an ordinary infrastructure failure.', FAIL_DRILL,
+    it => ({ ask: 'Category:', opts: FAIL_OPTS.map(esc), a: it.a }));
+}
+
+/* Trace reader: the recorded trace, with questions */
+const TRACE_SPANS = [
+  [0, 'invoke_agent concierge', 490, '5,900 in / 340 out'], [1, 'step 1', 481, ''], [2, 'chat claude-sonnet-5-6', 6, '2,500 in / 180 out'],
+  [2, 'execute_tool askTours', 11, ''], [2, 'execute_tool askGuide', 321, ''], [3, 'invoke_agent worker.guide', 318, '2,000 in / 200 out'],
+  [4, 'chat claude-haiku-5-5', 160, ''], [4, 'execute_tool searchGuestGuide', 0, ''], [4, 'chat claude-haiku-5-5', 152, ''],
+  [2, 'execute_tool askRooms', 473, ''], [3, 'invoke_agent worker.rooms', 470, '3,000 in / 300 out'],
+  [4, 'chat claude-haiku-5-5', 153, ''], [4, 'execute_tool checkAvailability', 1, ''], [4, 'chat claude-haiku-5-5', 152, ''],
+  [4, 'execute_tool checkAvailability', 0, ''], [4, 'chat claude-haiku-5-5', 152, ''],
+  [1, 'step 2', 1, ''], [2, 'chat claude-sonnet-5-6', 1, '3,400 in / 160 out']
+];
+const TRACE_QS = [
+  { q: 'Which branch decided how long step 1 took?', o: ['askTours', 'askGuide', 'askRooms'], a: 2, why: 'The three tools ran together, so step 1 lasted as long as the slowest: askRooms at 473 ms.' },
+  { q: 'Why was the rooms worker slower than the guide worker?', o: ['A slower model', 'It took three model steps, with two availability checks', 'The partner was slow'], a: 1, why: 'No room sleeps five, so it checked again for combinations. A tool that checks combinations itself would remove a step.' },
+  { q: 'Where did most input tokens go?', o: ['The workers', 'The concierge, which also re-read the summaries in step 2', 'The tools'], a: 1, why: '5,900 of 10,900 input tokens, on the most expensive model.' },
+  { q: 'What would make this trace flat, with three separate trees?', o: ['Fewer workers', 'No async context manager registered', 'Turning off recordInputs'], a: 1, why: 'Without propagated context, each agent run starts its own trace.' }
+];
+function traceReaderWidget(w) {
+  let qi = 0;
+  const max = 490;
+  w.innerHTML = '<h4>Read a multi-agent trace</h4><p class="hint">The trace recorded in the course build (scripted models, real AI SDK spans). Bars show each span\u2019s duration on the run\u2019s timeline scale.</p>' +
+    '<div class="tr-tree">' + TRACE_SPANS.map(([d, name, ms, tok]) => '<div class="tr-row" style="padding-left:' + (d * 16) + 'px"><span class="tr-name">' + esc(name) + '</span><span class="tr-bar"><span style="width:' + Math.max(0.5, ms / max * 100).toFixed(1) + '%"></span></span><span class="tr-ms">' + ms + ' ms' + (tok ? ' \u00b7 ' + esc(tok) : '') + '</span></div>').join('') + '</div><div class="tr-q"></div>';
+  const show = () => {
+    const q = TRACE_QS[qi % TRACE_QS.length];
+    $('.tr-q', w).innerHTML = '<p class="mc-ask">' + esc(q.q) + '</p><div class="mc-opts">' + q.o.map((t, k) => '<button type="button" class="mc-opt" data-k="' + k + '">' + esc(t) + '</button>').join('') + '</div><div class="feedback te-fb"></div>';
+    $$('.tr-q .mc-opt', w).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === q.a;
+      $$('.tr-q .mc-opt', w).forEach(x => { x.disabled = true; });
+      $('.tr-q .mc-opt[data-k="' + q.a + '"]', w).classList.add('right');
+      if (!ok) b.classList.add('wrong');
+      const fb = $('.tr-q .te-fb', w);
+      fb.className = 'feedback te-fb show ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = '<b>' + (ok ? 'Correct. ' : 'Not quite. ') + '</b>' + esc(q.why) + '<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary mc-next">Next question \u2192</button></div>';
+      $('.tr-q .mc-next', w).addEventListener('click', () => { qi++; show(); });
+    }));
+  };
+  show();
+}
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
    Nothing passes through a server of ours. Without a key, every action builds a prompt to copy into any chat app. */
@@ -6027,6 +6236,7 @@ route();
     ['book6.js', typeof BOOK6_LESSONS !== 'undefined'],
     ['book7.js', typeof BOOK7_LESSONS !== 'undefined'],
     ['book8.js', typeof BOOK8_LESSONS !== 'undefined'],
+    ['book9.js', typeof BOOK9_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
