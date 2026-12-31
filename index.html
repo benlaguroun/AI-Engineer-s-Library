@@ -1103,6 +1103,20 @@ article.lesson .unlock-vols { grid-template-columns: repeat(auto-fill, minmax(22
 @media (max-width: 480px) { .qt-bar { width: 36px; margin-right: 4px; } }
 .qt-tab td:first-child { white-space: nowrap; } @media (max-width: 480px) { .qt-bar { display: none; } }
 
+/* AI Engineer's Library: Volume 5 tools */
+.se-qs .btn { font-size: 14px; }
+.se-map svg { width: 100%; height: auto; max-height: 380px; margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.widget ol.se-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; max-width: none; }
+.widget ol.se-list li { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.widget ol.se-list small { color: var(--muted); }
+.se-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.hr-tab tr.on td { background: var(--accent-soft); }
+.rf-ta { width: 100%; font: 14px var(--mono); padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); resize: vertical; }
+.sm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.sm-chip { font: 14px var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+.sm-chip.rel { border-color: #2E9E5B; background: color-mix(in srgb, #2E9E5B 14%, transparent); }
+.sm-chip.out { opacity: .5; }
+
 </style>
 </head>
 <body>
@@ -3626,6 +3640,22 @@ const BOOK4_LESSONS = [
 ];
 </script>
 <script>
+/* book5.js */
+/* Volume 5: outline only. The lessons are in the full edition. */
+const BOOK5_LESSONS = [
+  { id: 'b5-l1', title: 'What embeddings are', minutes: 22, summary: 'Turning text into a list of numbers that captures its meaning: what an embedding model does, why texts with similar meaning land close together, why keyword search misses what embeddings find (with recorded PostgreSQL examples), and the one rule that makes vector search work', locked: true },
+  { id: 'b5-l2', title: 'Choosing an embedding model', minutes: 22, summary: 'The embedding models worth knowing in December 2026, hosted and open-weight: OpenAI, Google, Cohere and the Qwen3-Embedding family; how languages, input length, dimensions, cost and privacy decide; pgvector\u2019s dimension limits; shortening vectors; and planning for the day you change models', locked: true },
+  { id: 'b5-l3', title: 'Similarity: cosine, dot product, distance', minutes: 20, summary: 'How \u201cclose\u201d is measured: cosine similarity, dot product and Euclidean distance in plain arithmetic, why they agree on normalised vectors, pgvector\u2019s distance operators and how to turn them into similarity scores, and why a similarity score is not a probability', locked: true },
+  { id: 'b5-l4', title: 'pgvector: tables and queries', minutes: 24, summary: 'Vector search inside the PostgreSQL you already run: installing pgvector 1.0, Atlas\u2019s chunks table with vector and full-text columns, storing embeddings from TypeScript with pg and the pgvector package, searching inside one tenant, and using it with Prisma 7 and Prisma 8', locked: true },
+  { id: 'b5-l5', title: 'Indexes: HNSW and IVFFlat', minutes: 24, summary: 'Making vector search fast: exact versus approximate search, how HNSW and IVFFlat work, their settings, and measured results on 50,000 vectors in pgvector 1.0: build time, size, recall and speed, plus halfvec and binary quantisation to shrink indexes', locked: true },
+  { id: 'b5-l6', title: 'Filtered and iterative search', minutes: 22, summary: 'Vector search with a WHERE clause: why approximate indexes used to return too few results with filters, the measured difference iterative index scans make (now on by default in pgvector 1.0), distance filters, partial indexes, and partitioning for tenants', locked: true },
+  { id: 'b5-l7', title: 'Hybrid search with full-text', minutes: 24, summary: 'Combining meaning and exact words: PostgreSQL full-text search with language configurations (recorded in French, English and Arabic), where keywords beat embeddings, Reciprocal Rank Fusion, and Atlas\u2019s hybrid query, checked to use both indexes', locked: true },
+  { id: 'b5-l8', title: 'Reranking', minutes: 20, summary: 'A second, more careful look at the top results: how a reranker differs from an embedding model, retrieving many candidates cheaply and reranking to a few, the AI SDK\u2019s rerank function with Cohere, local rerankers, and what reranking costs in time and money', locked: true },
+  { id: 'b5-l9', title: 'Multilingual search', minutes: 22, summary: 'Search for guests who write in French, Arabic, English and Darija: cross-lingual embeddings, per-language full-text configurations, detecting the language of chunks and questions, Arabic normalisation, Darija in Arabic and Latin script, and testing every language separately', locked: true },
+  { id: 'b5-l10', title: 'Measuring search quality', minutes: 22, summary: 'Knowing whether search is good, and whether a change made it better: a test set of real questions with the right chunks, recall@k, MRR and nDCG, comparing configurations, reporting per language, and the Atlas search package after Volume 5', locked: true }
+];
+</script>
+<script>
 /* app.js */
 /* ============ Library data ============ */
 /* A volume's lessons come from src/bookN.js. Volumes without a file yet show their planned chapters. */
@@ -4021,9 +4051,10 @@ const PRACTICE_TABS = [
   ['bpe', 'Tokenizer (BPE)'], ['sampling', 'Sampling'], ['ctxbudget', 'Context budget'], ['tokencost', 'Token cost'], ['modelpick', 'Which model?'],
   ['promptlint', 'Prompt checker'], ['schemacheck', 'Schema checker'], ['ctxpack', 'Order and caching'], ['injection', 'Spot the injection'],
   ['streamsim', 'Streaming'], ['retrysim', 'Retries'], ['errordrill', 'Which response?'], ['usagecost', 'Usage to cost'],
-  ['memfit', 'What fits?'], ['quanttable', 'Quantisation'], ['loadcalc', 'Server load'], ['costcompare', 'Local or hosted cost']
+  ['memfit', 'What fits?'], ['quanttable', 'Quantisation'], ['loadcalc', 'Server load'], ['costcompare', 'Local or hosted cost'],
+  ['simexplore', 'Meaning map'], ['metrics', 'Similarity'], ['hnswrecall', 'Index trade-offs'], ['rrf', 'Rank fusion'], ['searchmetrics', 'Search metrics']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4079,6 +4110,11 @@ function initWidgets(root) {
     if (t === 'quanttable') quantTableWidget(w);
     if (t === 'loadcalc') loadCalcWidget(w);
     if (t === 'costcompare') costCompareWidget(w);
+    if (t === 'simexplore') simExploreWidget(w);
+    if (t === 'metrics') metricsWidget(w);
+    if (t === 'hnswrecall') hnswRecallWidget(w);
+    if (t === 'rrf') rrfWidget(w);
+    if (t === 'searchmetrics') searchMetricsWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -4812,6 +4848,120 @@ function costCompareWidget(w) {
   $$('input, select', w).forEach(el => el.addEventListener('input', draw));
   draw();
 }
+/* ============ Volume 5 tools ============ */
+
+/* A hand-placed meaning map (a teaching toy: positions chosen by hand, not by a model) */
+const SIM_POINTS = [
+  ['Breakfast is served on the terrace, 8:00\u201310:30', 22, 78, 'b'], ['Le petit-d\u00e9jeuner est servi sur la terrasse', 27, 72, 'b'], ['\u0627\u0644\u0625\u0641\u0637\u0627\u0631 \u0645\u0634\u0645\u0648\u0644 \u0641\u064a \u0633\u0639\u0631 \u0627\u0644\u063a\u0631\u0641\u0629', 17, 70, 'b'],
+  ['Free cancellation up to 48 hours before', 76, 79, 'c'], ['Annulation gratuite jusqu\u2019\u00e0 48 h avant', 81, 72, 'c'],
+  ['The hammam is open 16:00\u201321:00', 69, 29, 'r'], ['Sunset views from the roof terrace', 55, 41, 'r'],
+  ['Wi-Fi password: WIFI-DARLINA-5G', 24, 22, 'w'], ['Parking is 200 m away at Bab Boujloud', 41, 13, 'p']
+];
+const SIM_QUERIES = [['When is breakfast?', 23, 74], ['Morning meal?', 29, 66], ['Can I cancel my booking?', 73, 70], ['Somewhere to relax in the evening?', 62, 33], ['What is the wifi code?', 29, 27]];
+function simExploreWidget(w) {
+  const id = uid('se');
+  let qi = 0;
+  const col = { b: '#E5A73F', c: '#F2766B', r: '#49C784', w: '#7AA2FF', p: '#C77DFF' };
+  w.innerHTML = '<h4>A meaning map (toy)</h4><p class="hint">Real embeddings have hundreds of dimensions. Here, nine of Dar Lina\u2019s sentences are placed by hand on two dimensions to show the idea: similar meanings sit together, whatever the language. Choose a question; the three nearest sentences are linked.</p>' +
+    '<div class="row-btns se-qs">' + SIM_QUERIES.map((q, i) => '<button type="button" class="btn" data-q="' + i + '">' + esc(q[0]) + '</button>').join('') + '</div><div class="se-map"></div><ol class="se-list"></ol>';
+  const draw = () => {
+    const q = SIM_QUERIES[qi];
+    const ranked = SIM_POINTS.map(p => [p, Math.hypot(p[1] - q[1], p[2] - q[2])]).sort((a, b) => a[1] - b[1]);
+    const X = x => 20 + x * 5.6, Y = y => 20 + (100 - y) * 3.2;
+    $('.se-map', w).innerHTML = '<svg viewBox="0 0 600 360" role="img" aria-label="meaning map">' +
+      ranked.slice(0, 3).map(r => '<line x1="' + X(q[1]) + '" y1="' + Y(q[2]) + '" x2="' + X(r[0][1]) + '" y2="' + Y(r[0][2]) + '" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 3"/>').join('') +
+      SIM_POINTS.map(p => '<circle cx="' + X(p[1]) + '" cy="' + Y(p[2]) + '" r="6" fill="' + col[p[3]] + '"/>').join('') +
+      '<circle cx="' + X(q[1]) + '" cy="' + Y(q[2]) + '" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="' + X(q[1]) + '" y="' + (Y(q[2]) - 12) + '" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">' + esc(q[0]) + '</text></svg>';
+    $('.se-list', w).innerHTML = ranked.slice(0, 4).map((r, i) => '<li><span class="se-dot" style="background:' + col[r[0][3]] + '"></span>' + esc(r[0][0]) + ' <small>distance ' + r[1].toFixed(1) + (i < 3 ? '' : ' (not in the top 3)') + '</small></li>').join('');
+    $$('[data-q]', w).forEach(b => b.classList.toggle('primary', +b.dataset.q === qi));
+  };
+  $$('[data-q]', w).forEach(b => b.addEventListener('click', () => { qi = +b.dataset.q; draw(); }));
+  draw();
+}
+
+/* Similarity calculator */
+function metricsWidget(w) {
+  const id = uid('mt');
+  w.innerHTML = '<h4>Similarity calculator</h4><p class="hint">Enter two vectors of the same length (comma-separated). See every measure, and what pgvector\u2019s operators would return.</p>' +
+    '<div class="cf-grid">' + field(id + 'a', 'Vector a', '<input id="' + id + 'a" value="1, 0">') + field(id + 'b', 'Vector b', '<input id="' + id + 'b" value="1, 1">') + '</div>' +
+    '<div class="row-btns"><button type="button" class="btn" data-n="1">Normalise both</button><button type="button" class="btn" data-x="1">Example: [1,2,3] and [1,2,4]</button></div><div class="mt-out" aria-live="polite"></div>';
+  const parse = s => s.split(/[\s,]+/).filter(Boolean).map(Number);
+  const draw = () => {
+    const a = parse($('#' + id + 'a').value), b = parse($('#' + id + 'b').value);
+    if (!a.length || a.length !== b.length || a.concat(b).some(x => !Number.isFinite(x))) { $('.mt-out', w).innerHTML = '<p class="mf-verdict no">Enter two vectors with the same number of values.</p>'; return; }
+    const dot = a.reduce((s, x, i) => s + x * b[i], 0), na = Math.hypot(...a), nb = Math.hypot(...b);
+    const cos = na && nb ? dot / (na * nb) : NaN, l2 = Math.hypot(...a.map((x, i) => x - b[i])), l1 = a.reduce((s, x, i) => s + Math.abs(x - b[i]), 0);
+    const unit = Math.abs(na - 1) < 1e-4 && Math.abs(nb - 1) < 1e-4, f = v => Number.isFinite(v) ? (+v.toFixed(5)).toString() : '\u2013';
+    $('.mt-out', w).innerHTML = '<div class="tbl"><table class="t"><tbody>' +
+      '<tr><td>Lengths |a|, |b|</td><td>' + f(na) + ', ' + f(nb) + (unit ? ' (both normalised)' : '') + '</td></tr>' +
+      '<tr><td>Dot product</td><td><b>' + f(dot) + '</b>; pgvector <code>a &lt;#&gt; b</code> = ' + f(-dot) + '</td></tr>' +
+      '<tr><td>Cosine similarity</td><td><b>' + f(cos) + '</b>; pgvector <code>a &lt;=&gt; b</code> (cosine distance) = ' + f(1 - cos) + '</td></tr>' +
+      '<tr><td>Euclidean distance</td><td><b>' + f(l2) + '</b>; pgvector <code>a &lt;-&gt; b</code>' + (unit ? '; check: \u221a(2 \u2212 2 \u00d7 cosine) = ' + f(Math.sqrt(Math.max(0, 2 - 2 * cos))) : '') + '</td></tr>' +
+      '<tr><td>L1 distance</td><td>' + f(l1) + '; pgvector <code>a &lt;+&gt; b</code></td></tr></tbody></table></div>' +
+      (unit ? '<p class="hint">For normalised vectors, cosine similarity equals the dot product, and Euclidean distance follows from it: all three rank neighbours identically.</p>' : '<p class="hint">These vectors are not normalised, so the dot product and cosine differ. Normalise to see them agree.</p>');
+  };
+  $('[data-n]', w).addEventListener('click', () => { ['a', 'b'].forEach(k => { const v = parse($('#' + id + k).value), n = Math.hypot(...v) || 1; $('#' + id + k).value = v.map(x => +(x / n).toFixed(5)).join(', '); }); draw(); });
+  $('[data-x]', w).addEventListener('click', () => { $('#' + id + 'a').value = '1, 2, 3'; $('#' + id + 'b').value = '1, 2, 4'; draw(); });
+  $$('input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Measured: pgvector 1.0.0, PostgreSQL 16.16, 50,000 x 384 clustered vectors (parts/code/v5/measured-*.json) */
+const HNSW_MEASURED = [[10, 0.748, 0.72], [20, 0.911, 0.76], [40, 0.983, 0.81], [100, 1, 1.01], [200, 1, 1.32]];
+const SIZE_MEASURED = [['Table (data)', 79, ''], ['HNSW on vector', 98, 'built in 10.3 s'], ['IVFFlat, 50 lists', 78, 'built in 0.7 s'], ['HNSW on halfvec', 56, ''], ['HNSW on binary quantisation', 17, '']];
+function hnswRecallWidget(w) {
+  w.innerHTML = '<h4>Measured: speed and recall</h4><p class="hint">Recorded in the course build: pgvector 1.0.0 on PostgreSQL 16.16, 50,000 vectors of 384 dimensions, 200 queries, recall@10 against exact search. Exact search took 29.4 ms per query. Your numbers will differ; the trade-off has the same shape.</p>' +
+    '<div class="tbl"><table class="t hr-tab"><thead><tr><th>hnsw.ef_search</th><th>Recall@10</th><th>ms per query</th></tr></thead><tbody>' +
+    HNSW_MEASURED.map(r => '<tr' + (r[0] === 40 ? ' class="on"' : '') + '><td><b>' + r[0] + '</b>' + (r[0] === 40 ? ' (default)' : '') + '</td><td><span class="qt-bar g"><i style="width:' + (r[1] * 100) + '%"></i></span>' + r[1].toFixed(3) + '</td><td><span class="qt-bar"><i style="width:' + (r[2] / 1.4 * 100) + '%"></i></span>' + r[2].toFixed(2) + '</td></tr>').join('') +
+    '<tr><td>Exact (no index)</td><td>1.000</td><td>29.4</td></tr></tbody></table></div>' +
+    '<div class="tbl"><table class="t hr-tab"><thead><tr><th>Size on disk</th><th>MB</th></tr></thead><tbody>' +
+    SIZE_MEASURED.map(r => '<tr><td>' + r[0] + (r[2] ? ' <small>(' + r[2] + ')</small>' : '') + '</td><td><span class="qt-bar"><i style="width:' + (r[1] / 98 * 100) + '%"></i></span>' + r[1] + '</td></tr>').join('') + '</tbody></table></div>';
+}
+
+/* Reciprocal Rank Fusion */
+const RRF_SEM = 'Wi-Fi works in all rooms and on the terrace\nThe hammam is open 16:00\u201321:00\nReception is open 24 hours\nWi-Fi password: WIFI-DARLINA-5G\nParking is 200 m away';
+const RRF_KEY = 'Wi-Fi password: WIFI-DARLINA-5G\nWi-Fi works in all rooms and on the terrace';
+function rrfWidget(w) {
+  const id = uid('rf');
+  w.innerHTML = '<h4>Reciprocal Rank Fusion</h4><p class="hint">Two ranked lists for \u201cwhat is the wifi password WIFI-DARLINA-5G?\u201d, one result per line, best first. Each result scores 1 / (k + rank) in every list it appears in. Edit the lists or change k. Notice which result wins by default: agreement between the lists beats a single first place, which is one reason Lesson 5.8 adds a reranker.</p>' +
+    '<div class="cf-grid">' + field(id + 's', 'Semantic (vector) ranking', '<textarea id="' + id + 's" rows="6" class="rf-ta">' + esc(RRF_SEM) + '</textarea>') + field(id + 'k', 'Keyword ranking', '<textarea id="' + id + 'k" rows="6" class="rf-ta">' + esc(RRF_KEY) + '</textarea>') + '</div>' +
+    field(id + 'n', 'k <b id="' + id + 'nv"></b>', '<input id="' + id + 'n" type="range" min="1" max="100" value="60">') + '<div class="rf-out" aria-live="polite"></div>';
+  const lines = k => $('#' + id + k).value.split('\n').map(s => s.trim()).filter(Boolean);
+  const draw = () => {
+    const k = +$('#' + id + 'n').value, s = lines('s'), kw = lines('k'), all = [...new Set([...s, ...kw])];
+    $('#' + id + 'nv').textContent = k;
+    const rows = all.map(d => { const rs = s.indexOf(d) + 1, rk = kw.indexOf(d) + 1; return { d, rs, rk, score: (rs ? 1 / (k + rs) : 0) + (rk ? 1 / (k + rk) : 0) }; }).sort((a, b) => b.score - a.score);
+    $('.rf-out', w).innerHTML = '<div class="tbl"><table class="t"><thead><tr><th>#</th><th>Result</th><th>Semantic rank</th><th>Keyword rank</th><th>RRF score</th></tr></thead><tbody>' +
+      rows.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(r.d) + '</td><td>' + (r.rs || '\u2013') + '</td><td>' + (r.rk || '\u2013') + '</td><td><b>' + r.score.toFixed(4) + '</b></td></tr>').join('') + '</tbody></table></div>';
+  };
+  $$('textarea, input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Search metrics */
+function searchMetricsWidget(w) {
+  const id = uid('sm');
+  w.innerHTML = '<h4>Search metrics</h4><p class="hint">Enter the ids of the relevant chunks and the ids your search returned, best first. Binary relevance (a chunk is relevant or not).</p>' +
+    '<div class="cf-grid">' + field(id + 'r', 'Relevant chunk ids', '<input id="' + id + 'r" value="4, 9">') + field(id + 'g', 'Returned ids, best first', '<input id="' + id + 'g" value="7, 4, 2, 9, 5">') +
+    field(id + 'k', 'k', '<input id="' + id + 'k" type="number" min="1" value="3">') + '</div><div class="sm-out" aria-live="polite"></div>';
+  const ids = k => $('#' + id + k).value.split(/[\s,]+/).filter(Boolean);
+  const draw = () => {
+    const rel = ids('r'), got = ids('g'), k = Math.max(1, +$('#' + id + 'k').value || 1), top = got.slice(0, k);
+    if (!rel.length) { $('.sm-out', w).innerHTML = '<p class="mf-verdict no">Enter at least one relevant id.</p>'; return; }
+    const found = rel.filter(r => top.includes(r)).length, first = got.findIndex(g => rel.includes(g));
+    const dcg = top.reduce((s, g, i) => s + (rel.includes(g) ? 1 / Math.log2(i + 2) : 0), 0);
+    const idcg = Array.from({ length: Math.min(k, rel.length) }, (_, i) => 1 / Math.log2(i + 2)).reduce((a, b) => a + b, 0);
+    $('.sm-out', w).innerHTML = '<div class="sm-chips">' + got.map((g, i) => '<span class="sm-chip ' + (rel.includes(g) ? 'rel' : '') + (i < k ? '' : ' out') + '">' + (i + 1) + '. ' + esc(g) + '</span>').join('') + '</div>' +
+      '<div class="tbl"><table class="t"><tbody>' +
+      '<tr><td>Recall@' + k + '</td><td><b>' + (found / rel.length).toFixed(3) + '</b> (' + found + ' of ' + rel.length + ' relevant chunks in the top ' + k + ')</td></tr>' +
+      '<tr><td>Precision@' + k + '</td><td>' + (found / k).toFixed(3) + '</td></tr>' +
+      '<tr><td>Reciprocal rank</td><td><b>' + (first === -1 ? '0' : (1 / (first + 1)).toFixed(3)) + '</b>' + (first === -1 ? ' (no relevant result)' : ' (first relevant at rank ' + (first + 1) + ')') + '</td></tr>' +
+      '<tr><td>nDCG@' + k + '</td><td>' + (idcg ? (dcg / idcg).toFixed(3) : '0') + '</td></tr></tbody></table></div>' +
+      '<p class="hint">Average recall and reciprocal rank over the whole test set to get recall@k and MRR.</p>';
+  };
+  $$('input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
    Nothing passes through a server of ours. Without a key, every action builds a prompt to copy into any chat app. */
@@ -5312,6 +5462,7 @@ route();
     ['book2.js', typeof BOOK2_LESSONS !== 'undefined'],
     ['book3.js', typeof BOOK3_LESSONS !== 'undefined'],
     ['book4.js', typeof BOOK4_LESSONS !== 'undefined'],
+    ['book5.js', typeof BOOK5_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
