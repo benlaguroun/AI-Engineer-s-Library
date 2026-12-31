@@ -189,7 +189,7 @@ img, svg { max-width: 100%; }
 .rail { position: sticky; top: 74px; max-height: calc(100vh - 90px); overflow: auto; font-size: 14px; }
 .rail h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: var(--body); font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 .rail h4 i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
-.rail a { display: grid; grid-template-columns: 28px 1fr 14px; gap: 6px; padding: 7px 8px; border-radius: 6px; text-decoration: none; color: var(--muted); line-height: 1.35; }
+.rail a { display: grid; grid-template-columns: 38px 1fr 14px; gap: 6px; padding: 7px 8px; border-radius: 6px; text-decoration: none; color: var(--muted); line-height: 1.35; }
 .rail a:hover { background: var(--surface); color: var(--ink); }
 .rail a.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
 .rail a .d { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; }
@@ -1169,6 +1169,23 @@ ul.checklist { list-style: none; padding-left: 0; }
 ul.checklist li { padding-left: 28px; position: relative; margin: 6px 0; }
 ul.checklist li::before { content: "\2610"; position: absolute; left: 4px; color: var(--accent); }
 @media (max-width: 520px) { .fo-row { grid-template-columns: 64px 1fr 64px; } .tr-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Volume 10 */
+.rs-samples .btn { font-size: 12.5px; }
+.rs-out { margin-top: 10px; }
+.rs-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.rs-model { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 13.5px; }
+.rs-model.primary { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.rs-arrow { color: var(--muted); } .rs-none { font-size: 12.5px; color: var(--muted); font-style: italic; }
+.rs-reasons { margin: 6px 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+.fb-log { display: grid; gap: 4px; margin: 10px 0; }
+.fb-row { font: 12.5px/1.5 var(--mono); padding: 4px 10px; border-left: 4px solid var(--line); background: var(--paper); border-radius: 6px; }
+.fb-row.fb-ok { border-left-color: #2E9E5B; } .fb-row.fb-err { border-left-color: #E5A73F; } .fb-row.fb-stop { border-left-color: #D9534F; } .fb-row.fb-retry { border-left-color: var(--accent); font-style: italic; }
+.rd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.rd-chip { font: 12.5px var(--mono); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); overflow-wrap: anywhere; }
+.rd-chip.k-health { border-color: #E5A73F; } .rd-chip.k-card { border-color: #D9534F; } .rd-chip.k-email, .rd-chip.k-phone, .rd-chip.k-passport { border-color: var(--accent); }
+.ro-t { min-width: 520px; } .ro-t td:first-child { white-space: nowrap; } .ro-t input { width: 100%; min-width: 64px; } .ro-t select { min-width: 84px; }
+.ro-out { margin-top: 8px; }
 
 </style>
 </head>
@@ -3773,6 +3790,22 @@ const BOOK9_LESSONS = [
 ];
 </script>
 <script>
+/* book10.js */
+/* Volume 10: outline only. The lessons are in the full edition. */
+const BOOK10_LESSONS = [
+  { id: 'b10-l1', title: 'Why route between models', minutes: 20, summary: 'Why one model for everything is the expensive and fragile default: the price spread between tiers, what the routing research found, the four reasons to route (cost, quality, resilience, privacy), what routing costs you in complexity, and Atlas\u2019s routing goals', locked: true },
+  { id: 'b10-l2', title: 'Model tiers: cost versus quality', minutes: 22, summary: 'Grouping models into tiers (local, fast, smart, frontier), Atlas\u2019s model catalog with prices, capabilities and data-handling facts in one table, how to choose a tier per task with evaluations, and why the catalog \u2014 not feature code \u2014 names the models', locked: true },
+  { id: 'b10-l3', title: 'Routing by task and difficulty', minutes: 26, summary: 'Atlas\u2019s router: a classifier cascade (rules first, a small model when unsure), a routing table by task and difficulty, tenant quality plans, hard rules that come before cost, recorded decisions for eight real-style messages, and the alternatives: learned routers and model-as-router', locked: true },
+  { id: 'b10-l4', title: 'Fallbacks and retries', minutes: 26, summary: 'Surviving provider failures: which errors deserve another provider and which never do, a fallback chain as AI SDK middleware, per-attempt timeouts, streaming fallbacks before the first chunk, how SDK retries multiply with fallbacks, health marks, and recording which model really answered', locked: true },
+  { id: 'b10-l5', title: 'Privacy-first routing', minutes: 26, summary: 'Routing by what a message contains: detecting identifiers and health information, three tenant policies (local-only, redact-then-cloud, zero-retention cloud), redaction with placeholders and restoring the reply, what can and cannot be redacted, the legal background in Morocco and the EU, and gateway privacy filters', locked: true },
+  { id: 'b10-l6', title: 'Local and cloud together', minutes: 24, summary: 'Running a model on your own hardware next to cloud models: what a local model is good and bad at, serving with Ollama or vLLM behind an OpenAI-compatible API, health checks and capacity limits, the cost of hardware versus tokens, a recorded run against a local server and what happens when it goes down', locked: true },
+  { id: 'b10-l7', title: 'Caching responses', minutes: 22, summary: 'Three kinds of caching: provider prompt caching, exact-match response caching and semantic caching; a tenant-scoped response cache as middleware, what is safe to cache, recorded hits and refusals, the real hit rates and false-hit risks of semantic caches, and the order to adopt them', locked: true },
+  { id: 'b10-l8', title: 'Gateways', minutes: 24, summary: 'Hosted and self-hosted AI gateways: what a gateway does (one key, provider fallbacks, spend tracking, data-handling filters), the Vercel AI Gateway options in code, OpenRouter\u2019s equivalents, self-hosted proxies and the 2026 LiteLLM security record, and how to decide between a gateway, your own router, or both', locked: true },
+  { id: 'b10-l9', title: 'Building your own router', minutes: 26, summary: 'Putting the pieces together: a provider registry with role aliases, turning a routing decision into one wrapped model (cache, then fallbacks), the full answer path from classification to restored reply, a recorded run with a cache hit, a provider outage and a refused card, and where each concern lives', locked: true },
+  { id: 'b10-l10', title: 'Measuring routing', minutes: 24, summary: 'Proving routing pays off: cost against an all-strong baseline, quality per route from graded samples, fallback, cache and local shares, a simulated month showing that savings follow tokens not requests, shadow testing and A/B checks before changing a route, the weekly report, and the Volume 10 checklist', locked: true }
+];
+</script>
+<script>
 /* app.js */
 /* ============ Library data ============ */
 /* A volume's lessons come from src/bookN.js. Volumes without a file yet show their planned chapters. */
@@ -4173,9 +4206,10 @@ const PRACTICE_TABS = [
   ['ragcost', 'RAG or long prompt'], ['chunker', 'Chunking'], ['packer', 'Context packing'], ['grounding', 'Check citations'], ['ragdiagnose', 'Diagnose RAG'],
   ['loopsim', 'Agent loop'], ['tooldesign', 'Tool design'], ['budgetcalc', 'Agent cost'], ['approvalpolicy', 'Who approves?'], ['agentornot', 'Agent or not?'],
   ['mcpmsg', 'MCP messages'], ['primitivepick', 'Tool, resource or prompt?'], ['oauthflow', 'MCP OAuth flow'], ['poisonspot', 'Spot tool poisoning'], ['serverjson', 'server.json checker'],
-  ['patternpick', 'Which pattern fits?'], ['fanoutsim', 'Fan-out simulator'], ['a2atask', 'A2A exchange'], ['teamcost', 'Team cost per request'], ['failmode', 'Multi-agent failures'], ['tracereader', 'Read a trace']
+  ['patternpick', 'Which pattern fits?'], ['fanoutsim', 'Fan-out simulator'], ['a2atask', 'A2A exchange'], ['teamcost', 'Team cost per request'], ['failmode', 'Multi-agent failures'], ['tracereader', 'Read a trace'],
+  ['tierpick', 'Which tier?'], ['routesim', 'Router simulator'], ['fallbacksim', 'Fallbacks and retries'], ['redactor', 'Redact sensitive data'], ['cachecheck', 'Safe to cache?'], ['routingroi', 'Routing savings']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose', 'loopsim', 'tooldesign', 'budgetcalc', 'approvalpolicy', 'agentornot', 'mcpmsg', 'primitivepick', 'oauthflow', 'poisonspot', 'serverjson', 'patternpick', 'fanoutsim', 'a2atask', 'teamcost', 'failmode', 'tracereader'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose', 'loopsim', 'tooldesign', 'budgetcalc', 'approvalpolicy', 'agentornot', 'mcpmsg', 'primitivepick', 'oauthflow', 'poisonspot', 'serverjson', 'patternpick', 'fanoutsim', 'a2atask', 'teamcost', 'failmode', 'tracereader', 'tierpick', 'routesim', 'fallbacksim', 'redactor', 'cachecheck', 'routingroi'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4257,6 +4291,12 @@ function initWidgets(root) {
     if (t === 'teamcost') teamCostWidget(w);
     if (t === 'failmode') failModeWidget(w);
     if (t === 'tracereader') traceReaderWidget(w);
+    if (t === 'tierpick') tierPickWidget(w);
+    if (t === 'routesim') routeSimWidget(w);
+    if (t === 'fallbacksim') fallbackSimWidget(w);
+    if (t === 'redactor') redactorWidget(w);
+    if (t === 'cachecheck') cacheCheckWidget(w);
+    if (t === 'routingroi') routingRoiWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -5732,6 +5772,200 @@ function traceReaderWidget(w) {
   };
   show();
 }
+/* ============ Volume 10 tools ============ */
+
+/* Which tier? */
+const TIER_OPTS = ['Local model', 'Fast tier (Haiku 5.5 / GPT-6 Luna)', 'Smart tier (Sonnet 5.6 / GPT-6.2 Sol)', 'Frontier (Opus 5.6)'];
+const TIER_DRILL = [
+  { c: ['Classify each incoming message as faq, booking, complaint or other.'], a: 1, why: 'Short, structured, high volume: the fast tier is usually excellent at classification. Check with your labelled set.' },
+  { c: ['Hold a booking: check availability, quote, ask for approval, then call the hold tool.'], a: 2, why: 'Several tool calls with business rules and a guest waiting: the smart tier is the usual first choice.' },
+  { c: ['"My son has a severe peanut allergy: can the kitchen guarantee a safe breakfast?"', '(tenant policy: health information stays on our servers)'], a: 0, why: 'The policy decides before cost: health information cannot be redacted, so the local model answers.' },
+  { c: ['Tag 4,000 old reviews by topic overnight; nobody is waiting.'], a: 0, why: 'Bulk work with no deadline: a local model costs power, not tokens. The fast cloud tier is a fine second choice.' },
+  { c: ['A guest disputes a 9,000 MAD charge, cites the cancellation policy and threatens a public review.'], a: 3, why: 'Rare, high stakes, careful reasoning and wording: one of the few places the frontier tier can earn its price, with a human approving the reply.' },
+  { c: ['Translate the fixed check-in instructions into Arabic, French and Spanish once.'], a: 1, why: 'Fixed text, done once, easy to check: the fast tier, then cache the result.' },
+  { c: ['Write the monthly owner report from 300 reviews, 120 bookings and the occupancy figures.'], a: 2, why: 'Long input and careful writing: the smart tier, possibly with a fast-tier pass to summarise batches first.' },
+  { c: ['"What is the WiFi password?"'], a: 1, why: 'One fact from the house information: the fast tier, and a cache.' }
+];
+function tierPickWidget(w) {
+  mcDrill(w, 'tierpick', 'Which tier?', 'Choose the tier Atlas should start with for each job. Your evaluation set confirms or changes the choice.', TIER_DRILL,
+    it => ({ ask: 'Tier:', opts: TIER_OPTS.map(esc), a: it.a }));
+}
+
+/* Router simulator: a browser port of router.ts and privacy.ts */
+const RS_RULES = [
+  ['complaint', /\b(broken|dirty|noisy|refund|disappoint|not working|ne marche pas|sale|bruit|rembours)/i],
+  ['booking', /\b(book|reserve|availability|available|cancel|change (my )?dates?|r\u00e9serv|disponib|annul)/i],
+  ['translation', /\b(translate|traduis|traduire|in (french|arabic|english|spanish))\b/i],
+  ['report', /\b(report|summary of|summari[sz]e|weekly|monthly|occupancy)\b/i],
+  ['faq', /\b(what time|when is|where is|wifi|breakfast|parking|check-?in|check-?out|airport|petit[- ]d\u00e9jeuner|heure)\b/i]
+];
+const RS_TABLE = { faq: ['haiku', 'haiku', 'sonnet'], booking: ['sonnet', 'sonnet', 'sonnet'], complaint: ['sonnet', 'sonnet', 'opus'], translation: ['haiku', 'haiku', 'sonnet'], report: ['haiku', 'sonnet', 'sonnet'], other: ['haiku', 'sonnet', 'sonnet'] };
+const RS_FB = { 'local-qwen': [], haiku: ['luna'], luna: ['haiku'], sonnet: ['sol', 'haiku'], sol: ['sonnet'], opus: ['sonnet', 'sol'] };
+const RS_ZDR = { 'local-qwen': true, haiku: true, luna: false, sonnet: true, sol: false, opus: true };
+const RS_PATTERNS = [
+  ['email', /[\w.+-]+@[\w-]+\.[\w.-]+/g], ['card', /\b(?:\d[ -]?){13,19}\b/g],
+  ['phone', /(?:\+|00)\d{1,3}[\s.-]?\d(?:[\s.-]?\d){7,11}\b|\b0[5-7](?:[\s.-]?\d){8}\b/g],
+  ['passport', /\b[A-Z]{1,2}\d{6,8}\b/g],
+  ['health', /\b(allerg\w*|diabet\w*|insulin\w*|pregnan\w*|enceinte|wheelchair|fauteuil roulant|medication|m\u00e9dicament\w*|asthma\w*|epilep\w*)\b/gi]
+];
+function rsLuhn(s) { const d = s.replace(/\D/g, ''); let sum = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } sum += n; } return d.length >= 13 && sum % 10 === 0; }
+function rsFind(text) {
+  const out = [];
+  RS_PATTERNS.forEach(([kind, re]) => { for (const m of text.matchAll(re)) { if (kind === 'card' && !rsLuhn(m[0])) continue; if (kind === 'phone' && out.some(f => f.kind === 'card' && f.value === m[0])) continue; out.push({ kind, value: m[0] }); } });
+  return out;
+}
+function rsRedact(text, findings) {
+  let out = text, n = 0;
+  findings.forEach(f => { if (f.kind !== 'health') out = out.split(f.value).join('[' + f.kind.toUpperCase() + '_' + (++n) + ']'); });
+  return out;
+}
+function rsRoute(text, policy, quality, down) {
+  const hits = RS_RULES.filter(([, re]) => re.test(text)).map(([t]) => t);
+  const task = hits[0] || 'other', long = text.length > 600, multi = (text.match(/\?/g) || []).length >= 3;
+  const diff = task === 'report' || long ? 2 : task === 'faq' && !multi ? 0 : 1;
+  const reasons = [task + '/' + ['easy', 'normal', 'hard'][diff] + (hits.length === 1 ? ' (rules)' : ' (rules unsure: a small model would classify)')];
+  const findings = rsFind(text);
+  if (findings.some(f => f.kind === 'card')) return { refuse: 'Card number found: never sent to any model. Atlas replies with the secure payment link.', reasons, findings };
+  let primary = RS_TABLE[task][diff];
+  if (quality === 'economy' && diff < 2 && (primary === 'opus' || primary === 'sonnet')) { primary = primary === 'opus' ? 'sonnet' : 'haiku'; reasons.push('economy plan: one tier down'); }
+  if (quality === 'premium' && primary === 'haiku' && task !== 'faq') { primary = 'sonnet'; reasons.push('premium plan: one tier up'); }
+  let fallbacks = RS_FB[primary].slice(), redact = false;
+  if (findings.length) {
+    reasons.push('sensitive: ' + [...new Set(findings.map(f => f.kind))].join(', '));
+    if (policy === 'local-only') { primary = 'local-qwen'; fallbacks = []; reasons.push('local-only: stays on our server, no cloud fallback'); }
+    else if (policy === 'cloud-zero-retention') { fallbacks = fallbacks.filter(k => RS_ZDR[k]); if (!RS_ZDR[primary]) primary = fallbacks.shift() || 'local-qwen'; reasons.push('zero-retention: providers without signed ZDR removed'); }
+    else if (findings.some(f => f.kind === 'health')) { primary = 'local-qwen'; fallbacks = []; reasons.push('health words cannot be redacted safely: local model'); }
+    else { redact = true; reasons.push('redact-then-cloud: identifiers replaced before sending'); }
+  }
+  if (down && primary === 'sonnet' && fallbacks.length) { reasons.push('sonnet marked down: starting with ' + fallbacks[0]); primary = fallbacks.shift(); }
+  if (down) fallbacks = fallbacks.filter(k => k !== 'sonnet');
+  return { primary, fallbacks, redact, reasons, findings, sent: redact ? rsRedact(text, findings) : text };
+}
+const RS_NAMES = { 'local-qwen': 'Local Qwen4 (our server)', haiku: 'Claude Haiku 5.5', luna: 'GPT-6 Luna', sonnet: 'Claude Sonnet 5.6', sol: 'GPT-6.2 Sol', opus: 'Claude Opus 5.6' };
+const RS_SAMPLES = ['What time is breakfast?', 'Can I book the Cedar room from 20 to 23 March for 4 people?', 'The shower is broken and nobody answers. I want a refund.', 'My daughter has a severe nut allergy, can breakfast be adapted?', 'Booking DL-1041: send the invoice to sara.benali@example.com and call +212 661 234 567.', 'Here is my card 4111 1111 1111 1111 for the deposit.'];
+function routeSimWidget(w) {
+  const id = uid('rs');
+  w.innerHTML = '<h4>Router simulator</h4><p class="hint">The same rules as <code>router.ts</code> and <code>privacy.ts</code>, running in your browser. Type a message or pick a sample, then change the tenant settings.</p>' +
+    '<div class="row-btns rs-samples">' + RS_SAMPLES.map((s, k) => '<button type="button" class="btn" data-k="' + k + '">' + esc(s.slice(0, 26)) + '\u2026</button>').join('') + '</div>' +
+    field(id + 'm', 'Guest message', '<textarea id="' + id + 'm" rows="3" class="rf-ta">' + esc(RS_SAMPLES[4]) + '</textarea>') +
+    '<div class="cf-grid">' +
+    field(id + 'p', 'Sensitive data policy', '<select id="' + id + 'p"><option>redact-then-cloud</option><option>local-only</option><option>cloud-zero-retention</option></select>') +
+    field(id + 'q', 'Quality plan', '<select id="' + id + 'q"><option>standard</option><option>economy</option><option>premium</option></select>') +
+    field(id + 'd', 'Provider health', '<select id="' + id + 'd"><option value="">All up</option><option value="1">Sonnet marked down</option></select>') +
+    '</div><div class="rs-out" aria-live="polite"></div>';
+  const draw = () => {
+    const r = rsRoute($('#' + id + 'm').value, $('#' + id + 'p').value, $('#' + id + 'q').value, !!$('#' + id + 'd').value);
+    const reasons = '<ul class="rs-reasons">' + r.reasons.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    if (r.refuse) { $('.rs-out', w).innerHTML = '<p class="mf-verdict no"><b>Refused.</b> ' + esc(r.refuse) + '</p>' + reasons; return; }
+    $('.rs-out', w).innerHTML = '<div class="rs-chain"><span class="rs-model primary">' + esc(RS_NAMES[r.primary]) + '</span>' + r.fallbacks.map(k => '<span class="rs-arrow">\u2192</span><span class="rs-model">' + esc(RS_NAMES[k]) + '</span>').join('') + (r.fallbacks.length ? '' : '<span class="rs-none">no fallback</span>') + '</div>' + reasons +
+      (r.redact ? '<p class="mf-verdict warn"><b>Sent to the provider:</b> ' + esc(r.sent) + '</p>' : '');
+  };
+  $$('.rs-samples .btn', w).forEach(b => b.addEventListener('click', () => { $('#' + id + 'm').value = RS_SAMPLES[+b.dataset.k]; draw(); }));
+  $$('textarea, select', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Fallback simulator: errors x fallbacks x SDK retries */
+const FB_ERRS = { ok: ['Answers', null], e503: ['503 overloaded', true], e429: ['429 rate limited', true], hang: ['Hangs (timeout)', true], e400: ['400 bad request', false], refuse: ['Content refusal', false] };
+function fallbackSimWidget(w) {
+  const id = uid('fb'), opts = sel => Object.entries(FB_ERRS).map(([k, v]) => '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(v[0]) + '</option>').join('');
+  w.innerHTML = '<h4>Fallbacks and retries</h4><p class="hint">What each provider does on this request, and how the SDK\u2019s own retries combine with the fallback chain. Timeouts take the per-attempt limit; other calls about 1 s.</p>' +
+    '<div class="cf-grid">' +
+    field(id + 'a', 'Sonnet 5.6 (primary)', '<select id="' + id + 'a">' + opts('e503') + '</select>') +
+    field(id + 'b', 'GPT-6.2 Sol (fallback 1)', '<select id="' + id + 'b">' + opts('ok') + '</select>') +
+    field(id + 'c', 'Haiku 5.5 (fallback 2)', '<select id="' + id + 'c">' + opts('ok') + '</select>') +
+    field(id + 'r', 'SDK maxRetries', '<select id="' + id + 'r"><option value="0">0 (chain owns retries)</option><option value="2">2 (default)</option></select>') +
+    field(id + 't', 'Timeout per attempt (s)', '<input id="' + id + 't" type="number" min="1" max="60" value="20">') +
+    '</div><div class="fb-out" aria-live="polite"></div>';
+  const draw = () => {
+    const names = ['Sonnet 5.6', 'GPT-6.2 Sol', 'Haiku 5.5'], beh = ['a', 'b', 'c'].map(k => $('#' + id + k).value);
+    const retries = +$('#' + id + 'r').value, to = Math.max(1, +$('#' + id + 't').value || 20);
+    const log = []; let secs = 0, result = null;
+    for (let round = 0; round <= retries && !result; round++) {
+      if (round) { log.push(['retry', 'SDK retry ' + round + ': the whole chain runs again (backoff ~' + (round * 2) + ' s)']); secs += round * 2; }
+      for (let i = 0; i < 3; i++) {
+        const b = beh[i], [label, fallBack] = FB_ERRS[b];
+        secs += b === 'hang' ? to : 1;
+        if (b === 'ok') { log.push(['ok', names[i] + ': answers']); result = 'Answered by ' + names[i]; break; }
+        if (!fallBack) { log.push(['stop', names[i] + ': ' + label + ' \u2192 stop: another provider would not help, and the SDK does not retry it']); result = 'Error shown: ' + label; break; }
+        log.push(['err', names[i] + ': ' + label + ' \u2192 try next']);
+      }
+    }
+    result = result || 'All providers failed';
+    const calls = log.filter(l => l[0] !== 'retry').length;
+    $('.fb-out', w).innerHTML = '<div class="fb-log">' + log.map(([k, t]) => '<div class="fb-row fb-' + k + '">' + esc(t) + '</div>').join('') + '</div>' +
+      '<p class="mf-verdict ' + (/^Answered/.test(result) ? 'ok' : 'no') + '"><b>' + esc(result) + '</b> after ' + calls + ' model call' + (calls > 1 ? 's' : '') + ', about ' + secs + ' s.</p>' +
+      (retries && calls > 3 ? '<p class="mf-verdict warn">SDK retries reran the whole chain. Set maxRetries to 0 where a fallback chain exists.</p>' : '');
+  };
+  $$('select, input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Redactor */
+function redactorWidget(w) {
+  const id = uid('rd');
+  w.innerHTML = '<h4>Find and redact sensitive data</h4><p class="hint">The patterns from <code>privacy.ts</code>. Identifiers become placeholders; health words cannot be removed, so they change where the message goes instead. Try writing a phone number in words: patterns miss it.</p>' +
+    field(id + 't', 'Message', '<textarea id="' + id + 't" rows="4" class="rf-ta">Bonjour, booking DL-1041. Mon email est sara.benali@example.com, t\u00e9l 06 61 23 45 67. Ma fille est allergique aux arachides, et mon passeport est AB1234567.</textarea>') +
+    '<div class="rd-out" aria-live="polite"></div>';
+  const draw = () => {
+    const text = $('#' + id + 't').value, f = rsFind(text);
+    const chips = f.length ? f.map(x => '<span class="rd-chip k-' + x.kind + '">' + esc(x.kind) + ': ' + esc(x.value) + '</span>').join('') : '<span class="rd-chip">nothing found</span>';
+    const card = f.some(x => x.kind === 'card'), health = f.some(x => x.kind === 'health');
+    $('.rd-out', w).innerHTML = '<div class="rd-chips">' + chips + '</div>' +
+      (card ? '<p class="mf-verdict no">A card number: Atlas refuses before any model sees the message.</p>' :
+        '<p class="mf-verdict ' + (health ? 'warn' : 'ok') + '"><b>Text sent under redact-then-cloud:</b> ' + esc(rsRedact(text, f)) + '</p>' +
+        (health ? '<p class="mf-verdict warn">Health information present: under redact-then-cloud, this message goes to the local model instead.</p>' : ''));
+  };
+  $('#' + id + 't').addEventListener('input', draw);
+  draw();
+}
+
+/* Safe to cache? */
+const CACHE_OPTS = ['Cache it (exact-match, per tenant)', 'Do not cache', 'Prompt caching only'];
+const CACHE_DRILL = [
+  { c: ['"What time is breakfast?" answered from the house information.'], a: 0, why: 'A fixed answer from fixed content: cache per tenant, with a time limit and invalidation when the house information changes.' },
+  { c: ['"Is the Cedar room free this Friday?" (the reply called checkAvailability)'], a: 1, why: 'Depends on live data and used a tool: never cache.' },
+  { c: ['A guest\u2019s question with their phone number in it.'], a: 1, why: 'Personal content: never cached, even in a tenant-scoped cache.' },
+  { c: ['The booking agent\u2019s 4,000-token instructions and tool definitions,', 'identical on every request.'], a: 2, why: 'Not a response at all: let the provider cache the prompt prefix (Lesson 4.7). The answers are still generated fresh.' },
+  { c: ['The Arabic translation of the fixed check-in instructions.'], a: 0, why: 'Same input, same output, no personal data: a good exact-match cache entry.' },
+  { c: ['"When\u2019s breakfast on Sunday?" reusing the cached answer to "What time is breakfast?"'], a: 1, why: 'That is a semantic cache hit on a question that may have a different answer. Exact-match keys refuse it; a semantic cache would need careful testing.' },
+  { c: ['The same FAQ asked at another guesthouse using Atlas.'], a: 0, why: 'Cache it, but under that tenant\u2019s key: never share one guesthouse\u2019s answer with another.' }
+];
+function cacheCheckWidget(w) {
+  mcDrill(w, 'cachecheck', 'Safe to cache?', 'Decide for each reply or prompt which kind of caching, if any, is safe (Lesson 10.7).', CACHE_DRILL,
+    it => ({ ask: 'Decision:', opts: CACHE_OPTS.map(esc), a: it.a }));
+}
+
+/* Routing savings explorer */
+const ROI_TASKS = [
+  ['FAQ', 46, 1200, 90], ['Booking', 22, 3800, 260], ['Translation', 10, 900, 400], ['Complaint', 8, 2600, 320], ['Report', 8, 9000, 900], ['Sensitive', 6, 1500, 180]
+];
+const ROI_PRICE = { haiku: [0.1, 0.5], sonnet: [2, 10], opus: [4, 20], local: [0, 0] };
+function routingRoiWidget(w) {
+  const id = uid('ro');
+  const sel = (k, v) => '<select id="' + id + 'm' + k + '">' + ['haiku', 'sonnet', 'opus', 'local'].map(o => '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+  const defaults = ['haiku', 'sonnet', 'haiku', 'sonnet', 'sonnet', 'local'];
+  w.innerHTML = '<h4>Where do routing savings come from?</h4><p class="hint">Defaults reproduce the simulated month from this lesson. Change the traffic share, the tokens or the model per task; the baseline sends everything to Sonnet 5.6.</p>' +
+    '<div class="tbl"><table class="t ro-t"><thead><tr><th>Task</th><th>Share %</th><th>Input tokens</th><th>Output tokens</th><th>Model</th></tr></thead><tbody>' +
+    ROI_TASKS.map((t, k) => '<tr><td>' + t[0] + '</td><td><input id="' + id + 's' + k + '" type="number" min="0" max="100" value="' + t[1] + '"></td><td><input id="' + id + 'i' + k + '" type="number" min="0" step="100" value="' + t[2] + '"></td><td><input id="' + id + 'o' + k + '" type="number" min="0" step="10" value="' + t[3] + '"></td><td>' + sel(k, defaults[k]) + '</td></tr>').join('') +
+    '</tbody></table></div>' + field(id + 'c', 'FAQ answers served from cache (%)', '<input id="' + id + 'c" type="number" min="0" max="100" value="25">') +
+    '<div class="ro-out" aria-live="polite"></div>';
+  const draw = () => {
+    let spent = 0, base = 0; const rows = [];
+    const cache = Math.min(100, Math.max(0, +$('#' + id + 'c').value || 0)) / 100;
+    ROI_TASKS.forEach((t, k) => {
+      const n = Math.max(0, +$('#' + id + 's' + k).value || 0) * 10, i = Math.max(0, +$('#' + id + 'i' + k).value || 0), o = Math.max(0, +$('#' + id + 'o' + k).value || 0);
+      const [pi, po] = ROI_PRICE[$('#' + id + 'm' + k).value], hit = k === 0 ? cache : 0;
+      const c = n * (1 - hit) * (i * pi + o * po) / 1e6, b = n * (i * 2 + o * 10) / 1e6;
+      spent += c; base += b; rows.push([t[0], n, c]);
+    });
+    const saving = base ? (1 - spent / base) * 100 : 0, top = rows.slice().sort((a, b) => b[2] - a[2])[0];
+    $('.ro-out', w).innerHTML = '<p class="mf-verdict ok">Per 1,000 requests: <b>$' + spent.toFixed(2) + '</b> routed vs <b>$' + base.toFixed(2) + '</b> all on Sonnet \u00b7 saving <b>' + saving.toFixed(1) + '%</b></p>' +
+      '<p class="mf-verdict ' + (spent && top[2] / spent > 0.5 ? 'warn' : 'ok') + '">Biggest line: ' + esc(top[0]) + ', $' + top[2].toFixed(2) + (spent ? ' (' + (top[2] / spent * 100).toFixed(0) + '% of spend)' : '') + '. Savings follow tokens, not requests.</p>';
+  };
+  $$('input, select', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
    Nothing passes through a server of ours. Without a key, every action builds a prompt to copy into any chat app. */
@@ -6237,6 +6471,7 @@ route();
     ['book7.js', typeof BOOK7_LESSONS !== 'undefined'],
     ['book8.js', typeof BOOK8_LESSONS !== 'undefined'],
     ['book9.js', typeof BOOK9_LESSONS !== 'undefined'],
+    ['book10.js', typeof BOOK10_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
