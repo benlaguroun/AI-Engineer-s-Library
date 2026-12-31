@@ -1117,6 +1117,17 @@ article.lesson .unlock-vols { grid-template-columns: repeat(auto-fill, minmax(22
 .sm-chip.rel { border-color: #2E9E5B; background: color-mix(in srgb, #2E9E5B 14%, transparent); }
 .sm-chip.out { opacity: .5; }
 
+/* AI Engineer's Library: Volume 6 tools */
+.ck-out, .pk-out { margin-top: 10px; }
+.ck-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; background: var(--paper); }
+.ck-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 14px; }
+.ck-head span { color: var(--muted); overflow-wrap: anywhere; }
+.ck-head small { margin-left: auto; color: var(--muted); font-family: var(--mono); }
+.ck-card p { margin: 6px 0 0; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ck-card mark { background: color-mix(in srgb, #E5A73F 30%, transparent); color: inherit; border-radius: 3px; }
+.pk-out tr.on td { background: var(--accent-soft); }
+.widget select:disabled { opacity: .5; }
+
 </style>
 </head>
 <body>
@@ -3656,6 +3667,22 @@ const BOOK5_LESSONS = [
 ];
 </script>
 <script>
+/* book6.js */
+/* Volume 6: outline only. The lessons are in the full edition. */
+const BOOK6_LESSONS = [
+  { id: 'b6-l1', title: 'What RAG is and when to use it', minutes: 20, summary: 'Retrieval-augmented generation in one picture: why a model needs your documents, the three stages of RAG, when putting everything in the prompt is the better choice, what RAG costs compared with a long cached prompt, and the failures this volume teaches you to prevent', locked: true },
+  { id: 'b6-l2', title: 'Ingesting documents', minutes: 24, summary: 'Getting clean text out of the documents businesses actually have: PDFs with the unpdf library, scanned pages and tables, HTML and Markdown, normalising text, removing page headers and footers, a documents table that records where each text came from, and content hashes that make re-ingestion cheap', locked: true },
+  { id: 'b6-l3', title: 'Chunking strategies', minutes: 26, summary: 'Splitting documents into pieces that search can find and a model can use: why chunk size matters, fixed-size versus structure-aware chunking, headings and overlap, sentence splitting in French and Arabic, what published evaluations found, and contextual retrieval with prompt caching', locked: true },
+  { id: 'b6-l4', title: 'Metadata and filters', minutes: 20, summary: 'The information about a chunk that is not its text: document kind, language, audience, validity dates and position, how filters keep staff notes away from guests and expired menus out of answers, where to store metadata so filtered vector search stays fast, and recorded results from Atlas\u2019s database', locked: true },
+  { id: 'b6-l5', title: 'Query rewriting and expansion', minutes: 20, summary: 'Making the question searchable: rewriting follow-ups like \u201cand on Sundays?\u201d into standalone queries with structured output, skipping search for greetings, detecting the question\u2019s language, expanding a query into several, and what each extra model call costs in time', locked: true },
+  { id: 'b6-l6', title: 'The retrieval pipeline', minutes: 24, summary: 'Every retrieval step in one function: rewrite, filtered hybrid search, reranking with a relevance floor, and packing the results into a token budget, merging neighbouring chunks and numbering sources for citation, with the reasons behind each number', locked: true },
+  { id: 'b6-l7', title: 'Grounded answers with citations', minutes: 26, summary: 'Turning sources into a trustworthy answer: grounding instructions, tagging sources as data, structured answers with a status and citations, checking every citation in code, saying \u201cI don\u2019t know\u201d and answering partially, streaming sources to the chat interface with the AI SDK, and providers\u2019 native citations', locked: true },
+  { id: 'b6-l8', title: 'Freshness and re-indexing', minutes: 22, summary: 'Keeping answers as current as the documents: syncing a changed document by re-embedding only the chunks that changed, deleting what was removed at the source, running syncs on a schedule and on change, recorded numbers from Atlas\u2019s sync, and migrating to a new embedding model without downtime', locked: true },
+  { id: 'b6-l9', title: 'Multi-tenant isolation', minutes: 24, summary: 'Making it impossible, not just unlikely, for one business to see another\u2019s documents: PostgreSQL row-level security with a per-transaction tenant setting, an application role that cannot bypass it, recorded tests showing what the database refuses, its effect on vector search, and the other places tenant data leaks', locked: true },
+  { id: 'b6-l10', title: 'Evaluating RAG', minutes: 26, summary: 'Knowing whether answers are right: a test set with answerable and unanswerable questions, measuring retrieval, behaviour, citation precision and faithfulness separately, a model judge and how far to trust it, diagnosing failures from the pattern of scores, and turning production gaps into tests', locked: true }
+];
+</script>
+<script>
 /* app.js */
 /* ============ Library data ============ */
 /* A volume's lessons come from src/bookN.js. Volumes without a file yet show their planned chapters. */
@@ -4052,9 +4079,10 @@ const PRACTICE_TABS = [
   ['promptlint', 'Prompt checker'], ['schemacheck', 'Schema checker'], ['ctxpack', 'Order and caching'], ['injection', 'Spot the injection'],
   ['streamsim', 'Streaming'], ['retrysim', 'Retries'], ['errordrill', 'Which response?'], ['usagecost', 'Usage to cost'],
   ['memfit', 'What fits?'], ['quanttable', 'Quantisation'], ['loadcalc', 'Server load'], ['costcompare', 'Local or hosted cost'],
-  ['simexplore', 'Meaning map'], ['metrics', 'Similarity'], ['hnswrecall', 'Index trade-offs'], ['rrf', 'Rank fusion'], ['searchmetrics', 'Search metrics']
+  ['simexplore', 'Meaning map'], ['metrics', 'Similarity'], ['hnswrecall', 'Index trade-offs'], ['rrf', 'Rank fusion'], ['searchmetrics', 'Search metrics'],
+  ['ragcost', 'RAG or long prompt'], ['chunker', 'Chunking'], ['packer', 'Context packing'], ['grounding', 'Check citations'], ['ragdiagnose', 'Diagnose RAG']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4115,6 +4143,11 @@ function initWidgets(root) {
     if (t === 'hnswrecall') hnswRecallWidget(w);
     if (t === 'rrf') rrfWidget(w);
     if (t === 'searchmetrics') searchMetricsWidget(w);
+    if (t === 'ragcost') ragCostWidget(w);
+    if (t === 'chunker') chunkerWidget(w);
+    if (t === 'packer') packerWidget(w);
+    if (t === 'grounding') groundingWidget(w);
+    if (t === 'ragdiagnose') ragDiagnoseWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -4962,6 +4995,205 @@ function searchMetricsWidget(w) {
   $$('input', w).forEach(el => el.addEventListener('input', draw));
   draw();
 }
+/* ============ Volume 6 tools ============ */
+
+/* RAG or a long cached prompt: cost per day and month */
+function ragCostWidget(w) {
+  const id = uid('rc');
+  w.innerHTML = '<h4>RAG or the whole knowledge base in the prompt?</h4><p class="hint">Both approaches also send instructions, the question and the answer; here that is 800 input tokens per question, the same for both. Prices default to Claude Sonnet 5.6 (December 2026): $2 per million input tokens, $0.10 for cache reads, cache writes at 1.25\u00d7 the input price. Output tokens are the same for both and are left out.</p>' +
+    '<div class="cf-grid">' +
+    field(id + 'kb', 'Knowledge base (tokens)', '<input id="' + id + 'kb" type="number" min="1000" step="1000" value="20000">') +
+    field(id + 'q', 'Questions per day', '<input id="' + id + 'q" type="number" min="1" value="300">') +
+    field(id + 'p', 'Input price ($ / M tokens)', '<input id="' + id + 'p" type="number" min="0" step="0.05" value="2">') +
+    field(id + 'cr', 'Cache read price ($ / M)', '<input id="' + id + 'cr" type="number" min="0" step="0.01" value="0.10">') +
+    field(id + 'ctx', 'RAG context per question (tokens)', '<input id="' + id + 'ctx" type="number" min="100" step="100" value="1500">') +
+    '</div>' + field(id + 'h', 'Share of questions that hit the cache <b id="' + id + 'hv"></b>', '<input id="' + id + 'h" type="range" min="0" max="100" value="80">') +
+    '<p class="hint">The 5-minute cache expires during quiet periods, so a guesthouse with a few questions an hour hits it less often than a busy hotel.</p><div class="rc-out" aria-live="polite"></div>';
+  const v = k => Math.max(0, Number($('#' + id + k).value) || 0);
+  const money = x => '$' + (x < 1 ? x.toFixed(3) : x < 100 ? x.toFixed(2) : Math.round(x).toLocaleString('en'));
+  const draw = () => {
+    const kb = v('kb'), q = v('q'), p = v('p'), cr = v('cr'), ctx = v('ctx'), hit = v('h') / 100;
+    $('#' + id + 'hv').textContent = Math.round(hit * 100) + '%';
+    const common = 800 * p / 1e6;
+    const longQ = kb * (hit * cr + (1 - hit) * p * 1.25) / 1e6 + common;
+    const ragQ = ctx * p / 1e6 + common;
+    const fits = kb + 800 <= 1000000;
+    let verdict, cls;
+    if (!fits) { verdict = 'The knowledge base does not fit in a 1M-token context window: RAG is required.'; cls = 'no'; }
+    else if (kb > 200000) { verdict = 'It fits, but above about 200,000 tokens RAG is usually cheaper, faster and more accurate.'; cls = 'warn'; }
+    else { verdict = 'Small enough for a cached prompt. Choose it for simplicity, or RAG if the saving below matters, some users must not see some documents, or you need passage-level citations.'; cls = 'ok'; }
+    $('.rc-out', w).innerHTML = '<p class="mf-verdict ' + cls + '">' + verdict + '</p><div class="tbl"><table class="t"><thead><tr><th></th><th>Per question</th><th>Per day</th><th>Per month (30 days)</th></tr></thead><tbody>' +
+      '<tr><td>Whole knowledge base, cached</td><td>' + (fits ? money(longQ) : '\u2013') + '</td><td>' + (fits ? money(longQ * q) : '\u2013') + '</td><td>' + (fits ? money(longQ * q * 30) : 'does not fit') + '</td></tr>' +
+      '<tr><td>RAG (' + ctx.toLocaleString('en') + ' tokens of sources)</td><td>' + money(ragQ) + '</td><td>' + money(ragQ * q) + '</td><td>' + money(ragQ * q * 30) + '</td></tr></tbody></table></div>' +
+      '<p class="hint">RAG also pays for embedding each question (a tiny fraction of a cent), a rewrite call and, if used, reranking, and it needs a database and an ingestion pipeline. The cached prompt needs neither, but every question reads the whole knowledge base.</p>';
+  };
+  $$('input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Chunking playground: fixed, recursive and structure-aware */
+const CHUNK_SAMPLE = '# Breakfast\nBreakfast is served on the roof terrace from 8:00 to 10:30. It is included in every room rate.\n\nVegetarian and gluten-free options are available if you tell us the day before.\n\n# Hammam\n## Opening hours\nThe hammam is open every day from 16:00 to 21:00.\n## Booking\nBook a slot at reception. Each session lasts 45 minutes and costs 250 MAD per person. Towels and black soap are provided. Please arrive ten minutes early. Children under 12 must be accompanied by an adult.\n\n# Check-in\nFrom 14:00 to 22:00. Late arrival after 22:00 must be arranged with reception in advance.';
+function ckTokens(s) { return Math.ceil(s.length / 4); }
+function ckSentences(text) {
+  let parts;
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) parts = [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(text)].map(s => s.segment.trim());
+  else parts = text.split(/(?<=[.!?])\s+/);
+  const out = [];
+  for (const s of parts.filter(Boolean)) { if (out.length && out[out.length - 1].length < 5) out[out.length - 1] += ' ' + s; else out.push(s); }
+  return out;
+}
+function ckPack(pieces, max, overlap, heading, out) {
+  let cur = [];
+  const flush = () => { if (cur.length) out.push({ heading, content: cur.join('\n').trim(), ov: cur.ov || 0 }); };
+  for (const piece of pieces) {
+    if (cur.length && ckTokens(cur.concat(piece).join('\n')) > max) {
+      flush();
+      const last = overlap ? ckSentences(cur.join(' ')).slice(-1) : [];
+      cur = last; cur.ov = last.length ? last[0].length : 0;
+      if (ckTokens(cur.concat(piece).join('\n')) > max) { cur = []; cur.ov = 0; }
+    }
+    cur.push(piece);
+  }
+  flush();
+}
+function ckChunk(text, mode, max, overlap) {
+  const out = [];
+  if (mode === 'fixed') {
+    const flat = text.replace(/^#+\s+/gm, '').replace(/\n+/g, ' ');
+    for (let i = 0; i < flat.length; i += max * 4) out.push({ heading: '', content: flat.slice(i, i + max * 4), ov: 0 });
+    return out;
+  }
+  const sections = [];
+  if (mode === 'structure') {
+    const path = []; let body = [];
+    const push = () => { if (body.join('').trim()) sections.push({ path: path.slice(), body: body.join('\n') }); body = []; };
+    for (const line of text.split('\n')) {
+      const m = /^(#{1,3})\s+(.*)$/.exec(line);
+      if (m) { push(); path.length = m[1].length - 1; path[m[1].length - 1] = m[2].trim(); } else body.push(line);
+    }
+    push();
+  } else sections.push({ path: [], body: text.replace(/^#+\s+(.*)$/gm, '$1') });
+  for (const s of sections) {
+    const pieces = s.body.split(/\n{2,}/).map(p => p.trim()).filter(Boolean).flatMap(p => ckTokens(p) <= max ? [p] : ckSentences(p));
+    ckPack(pieces, max, overlap, ['Guest guide'].concat(s.path).join(' > '), out);
+  }
+  return out;
+}
+function chunkerWidget(w) {
+  const id = uid('ck');
+  w.innerHTML = '<h4>Chunking playground</h4><p class="hint">Paste Markdown or plain text, choose a strategy and a size, and read the chunks. Tokens are estimated as characters \u00f7 4. Highlighted text at the start of a chunk is the overlap repeated from the previous one. Structure-aware splits on headings first; recursive on paragraphs and sentences; fixed size every N characters.</p>' +
+    field(id + 't', 'Document', '<textarea id="' + id + 't" rows="8" class="rf-ta">' + esc(CHUNK_SAMPLE) + '</textarea>') +
+    '<div class="cf-grid">' + field(id + 'm', 'Strategy', '<select id="' + id + 'm"><option value="structure">Structure-aware</option><option value="recursive">Recursive</option><option value="fixed">Fixed size</option></select>') +
+    field(id + 'o', 'Overlap', '<select id="' + id + 'o"><option value="1">One sentence</option><option value="0">None</option></select>') + '</div>' +
+    field(id + 's', 'Maximum chunk size <b id="' + id + 'sv"></b>', '<input id="' + id + 's" type="range" min="15" max="200" value="40">') + '<div class="ck-out" aria-live="polite"></div>';
+  const draw = () => {
+    const mode = $('#' + id + 'm').value, max = +$('#' + id + 's').value, overlap = $('#' + id + 'o').value === '1' && mode !== 'fixed';
+    $('#' + id + 'sv').textContent = max + ' tokens';
+    $('#' + id + 'o').disabled = mode === 'fixed';
+    const chunks = ckChunk($('#' + id + 't').value, mode, max, overlap);
+    $('.ck-out', w).innerHTML = '<p class="hint"><b>' + chunks.length + '</b> chunks.' + (mode === 'fixed' ? ' Fixed-size chunks ignore sentences and headings: look at where they are cut.' : mode === 'recursive' ? ' Headings are kept as plain text, but no chunk knows which section it belongs to.' : ' Each chunk carries its heading path, which Atlas embeds with it.') + '</p>' +
+      chunks.map((c, i) => '<div class="ck-card"><div class="ck-head"><b>#' + i + '</b>' + (c.heading ? ' <span>' + esc(c.heading) + '</span>' : '') + '<small>\u2248' + ckTokens(c.content) + ' tokens</small></div><p>' +
+        (c.ov ? '<mark>' + esc(c.content.slice(0, c.ov)) + '</mark>' + esc(c.content.slice(c.ov)) : esc(c.content)) + '</p></div>').join('');
+  };
+  $$('input, select, textarea', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Context packer: floor, budget, merging and numbering */
+const PACK_SETS = {
+  hammam: { q: 'How much is the hammam and when is it open?', items: [
+    { id: 41, doc: 'Guest guide', pos: 2, h: 'Hammam > Opening hours', t: 'The hammam is open every day from 15:00 to 22:00.', tok: 13, s: 0.91 },
+    { id: 42, doc: 'Guest guide', pos: 3, h: 'Hammam > Booking', t: 'Book a slot at reception. Each session lasts 45 minutes and costs 250 MAD per person.', tok: 22, s: 0.84 },
+    { id: 43, doc: 'Guest guide', pos: 4, h: 'Hammam > Booking', t: 'Towels and black soap are provided. Children under 12 must be accompanied by an adult.', tok: 22, s: 0.47 },
+    { id: 77, doc: 'FAQ', pos: 7, h: 'Spa and massage', t: 'Massages can be booked with the hammam. A 60-minute argan oil massage costs 400 MAD. Ask reception for the therapist\u2019s availability; bookings close at 19:00.', tok: 120, s: 0.62 },
+    { id: 12, doc: 'House rules', pos: 1, h: 'Quiet hours', t: 'Quiet hours are from 23:00 to 07:00.', tok: 10, s: 0.18 },
+    { id: 40, doc: 'Guest guide', pos: 0, h: 'Breakfast', t: 'Breakfast is served on the roof terrace from 8:00 to 10:30.', tok: 15, s: 0.09 }
+  ] },
+  lesson: { q: 'The example from the Predict box (costs include 20 tokens of tags)', items: [
+    { id: 1, doc: 'Doc A', pos: 0, h: 'Passage 1', t: 'A long passage.', tok: 260, s: 0.9 },
+    { id: 2, doc: 'Doc B', pos: 0, h: 'Passage 2', t: 'A medium passage.', tok: 130, s: 0.8 },
+    { id: 3, doc: 'Doc C', pos: 0, h: 'Passage 3', t: 'A shorter passage.', tok: 100, s: 0.7 }
+  ] }
+};
+function packerWidget(w) {
+  const id = uid('pk');
+  let set = 'hammam';
+  w.innerHTML = '<h4>Context packer</h4><p class="hint">Reranked passages for one question. Passages below the floor are dropped; the rest go in best first until the budget is spent (each costs its tokens plus 20 for tags); then neighbouring chunks of the same document are merged and the sources are numbered.</p>' +
+    '<div class="row-btns"><button type="button" class="btn primary" data-set="hammam">Hammam question</button><button type="button" class="btn" data-set="lesson">Predict example</button></div>' +
+    '<div class="cf-grid">' + field(id + 'b', 'Token budget <b id="' + id + 'bv"></b>', '<input id="' + id + 'b" type="range" min="50" max="600" step="10" value="150">') +
+    field(id + 'f', 'Relevance floor <b id="' + id + 'fv"></b>', '<input id="' + id + 'f" type="range" min="0" max="0.95" step="0.05" value="0.2">') + '</div><div class="pk-out" aria-live="polite"></div>';
+  const draw = () => {
+    const budget = +$('#' + id + 'b').value, floor = +$('#' + id + 'f').value, S0 = PACK_SETS[set];
+    $('#' + id + 'bv').textContent = budget; $('#' + id + 'fv').textContent = floor.toFixed(2);
+    const ranked = S0.items.slice().sort((a, b) => b.s - a.s);
+    let used = 0; const chosen = [], status = {};
+    for (const p of ranked) {
+      if (p.s < floor) { status[p.id] = 'below the floor'; continue; }
+      const cost = p.tok + 20;
+      if (used + cost > budget) { status[p.id] = 'skipped: ' + cost + ' would exceed the budget'; continue; }
+      used += cost; chosen.push(p); status[p.id] = 'chosen (' + cost + ')';
+    }
+    const merged = [];
+    chosen.slice().sort((a, b) => a.doc.localeCompare(b.doc) || a.pos - b.pos).forEach(p => {
+      const last = merged[merged.length - 1];
+      if (last && last.doc === p.doc && p.pos === last.lastPos + 1) {
+        last.ids.push(p.id); last.text += ' ' + p.t; last.s = Math.max(last.s, p.s); last.lastPos = p.pos;
+        if (last.h !== p.h) { const x = last.h.split(' > '), y = p.h.split(' > '); let i = 0; while (i < x.length && x[i] === y[i]) i++; last.h = x.slice(0, Math.max(i, 1)).join(' > '); }
+      } else merged.push({ doc: p.doc, h: p.h, ids: [p.id], text: p.t, s: p.s, lastPos: p.pos });
+    });
+    merged.sort((a, b) => b.s - a.s);
+    $('.pk-out', w).innerHTML = '<p class="hint"><b>Question:</b> ' + esc(S0.q) + '</p><div class="tbl"><table class="t"><thead><tr><th>Score</th><th>Passage</th><th>Tokens</th><th>Result</th></tr></thead><tbody>' +
+      ranked.map(p => '<tr' + (status[p.id].startsWith('chosen') ? ' class="on"' : '') + '><td>' + p.s.toFixed(2) + '</td><td><small>' + esc(p.doc) + ' #' + p.pos + ' \u00b7 ' + esc(p.h) + '</small></td><td>' + p.tok + '</td><td>' + status[p.id] + '</td></tr>').join('') +
+      '</tbody></table></div><p class="hint">Used ' + used + ' of ' + budget + ' tokens. What the model reads:</p>' +
+      (merged.length ? merged.map((m, i) => '<div class="ck-card"><div class="ck-head"><b>[' + (i + 1) + ']</b> <span>' + esc(m.doc + ' > ' + m.h) + '</span><small>chunks ' + m.ids.join(' + ') + '</small></div><p>' + esc(m.text) + '</p></div>').join('')
+        : '<p class="mf-verdict no">No sources. Atlas answers \u201cnot found\u201d without calling the model (Lesson 6.7).</p>');
+    $$('[data-set]', w).forEach(b => b.classList.toggle('primary', b.dataset.set === set));
+  };
+  $$('[data-set]', w).forEach(b => b.addEventListener('click', () => {
+    set = b.dataset.set;
+    if (set === 'lesson') { $('#' + id + 'b').value = 300; $('#' + id + 'f').value = 0; } else { $('#' + id + 'b').value = 150; $('#' + id + 'f').value = 0.2; }
+    draw();
+  }));
+  $$('input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Is the sentence supported by its citation? */
+const GROUND_SOURCES = ['[1] Breakfast is served on the roof terrace from 8:00 to 10:30.', '[2] The hammam is open every day from 15:00 to 22:00. A session costs 250 MAD per person.', '[3] Free cancellation up to 48 hours before arrival. After that, the first night is charged.'];
+const GROUND_OPTS = ['Supported by its citation', 'True, but it cites the wrong source', 'Not supported by any source'];
+const GROUND_DRILL = [
+  { s: 'Breakfast is served from 8:00 to 10:30 [1].', a: 0, why: 'Source 1 says exactly this.' },
+  { s: 'Breakfast is included in the room rate [1].', a: 2, why: 'Source 1 says when breakfast is served, not whether it is included. A plausible addition is still an unsupported claim.' },
+  { s: 'A hammam session costs 250 MAD [1].', a: 1, why: 'The fact is in source 2; source 1 is about breakfast. Citation precision catches this.' },
+  { s: 'You can cancel for free until 48 hours before arrival [3].', a: 0, why: 'Source 3 states it.' },
+  { s: 'If you cancel the day before arrival, the first night is charged [3].', a: 0, why: 'The day before is within 48 hours, and source 3 says the first night is charged after that point. A direct consequence of the source counts as supported.' },
+  { s: 'The hammam is open until 21:00 [2].', a: 2, why: 'Source 2 says 22:00. A citation does not make a wrong time right; this is the kind of claim a judge model should flag.' },
+  { s: 'Late check-out is free of charge [3].', a: 2, why: 'No source mentions check-out. The answer should say this is not in the information available.' },
+  { s: 'The hammam opens at 15:00 [3].', a: 1, why: 'True according to source 2, but cited to source 3, which is about cancellation.' }
+];
+function groundingWidget(w) {
+  mcDrill(w, 'grounding', 'Check the citation', 'These are the sources Atlas was given. For each sentence of an answer, decide whether its citation supports it.', GROUND_DRILL.map(d => Object.assign({ c: GROUND_SOURCES.concat(['', 'Answer: ' + d.s]) }, d)),
+    it => ({ ask: 'This sentence is:', opts: GROUND_OPTS.map(esc), a: it.a }));
+}
+
+/* Which part of the pipeline failed? */
+const DIAG_OPTS = ['Retrieval: the right passage never reached the model', 'Generation: the sources arrived but were not used faithfully', 'Behaviour: it answered when it should decline, or declined when it could answer', 'Ingestion: the text was lost or damaged', 'Isolation: another tenant\u2019s data', 'Freshness: the index is out of date'];
+const DIAG_DRILL = [
+  { c: ['Retrieval hit rate 0.62, faithfulness 0.97.', 'Chunks are whole 3,000-token pages.'], a: 0, why: 'When the right passage arrives, answers are faithful; it often does not arrive. Smaller, structure-aware chunks (Lesson 6.3) are the first thing to try.' },
+  { c: ['Hit rate 0.95 before and after switching to a cheaper answering model.', 'Faithfulness fell from 0.97 to 0.78.'], a: 1, why: 'Same sources, more unsupported claims: the new model is the cause. Tighten the grounding rules or keep the stronger model for answers.' },
+  { c: ['Dar Lina has no parking.', '\u201cIs there parking?\u201d gets \u201cYes, free parking nearby [2]\u201d.'], a: 2, why: 'An unanswerable question got an answer. Check the relevance floor, \u201cno sources, no call\u201d and the not_found rule (Lessons 6.6 and 6.7).' },
+  { c: ['Atlas never knows anything about the menu.', 'The menu document\u2019s chunks are all empty strings.'], a: 3, why: 'A scanned PDF with no text layer. Detect empty pages and send them to an image-reading model (Lesson 6.2).' },
+  { c: ['A guest of Riad Other receives Dar Lina\u2019s staff Wi-Fi password.'], a: 4, why: 'Another tenant\u2019s staff-only chunk reached an answer: two failures at once. Row-level security (Lesson 6.9) and the visibility filter (Lesson 6.4) each prevent it.' },
+  { c: ['The hammam hours changed last week.', 'Atlas still gives the old hours, with a citation.'], a: 5, why: 'The answer is faithful to a stale chunk. Sync on change, and check the last sync time per document (Lesson 6.8).' },
+  { c: ['Guest: \u201cIs the hammam open today?\u201d \u2026 \u201cAnd on Sundays?\u201d', 'The second question retrieves the Sunday brunch menu.'], a: 0, why: 'The follow-up was searched without its context. Rewrite it into a standalone query first (Lesson 6.5).' },
+  { c: ['Suite prices in answers mix seasons.', 'The price chunk reads \u201cDouble 650 900 Suite 1100 1500\u201d.'], a: 3, why: 'The table lost its structure at extraction. Rewrite tables as sentences or Markdown at ingestion (Lesson 6.2).' },
+  { c: ['\u201cWhen is breakfast?\u201d gets \u201cnot found\u201d.', 'The right chunk is retrieved with a reranker score of 0.15; the floor is 0.3.'], a: 2, why: 'Retrieval found it, but the floor threw it away, so Atlas declined a question it could answer. Lower the floor using scores from your evaluation set.' },
+  { c: ['Answers sometimes cite [4] when only three sources exist.'], a: 1, why: 'The model invents citation numbers. checkCitations removes them and logs a warning; a rising warning rate means the prompt or model needs attention.' }
+];
+function ragDiagnoseWidget(w) {
+  mcDrill(w, 'ragdiagnose', 'Which part failed?', 'Each case is a symptom from Atlas\u2019s logs or evaluation. Where would you look first?', DIAG_DRILL,
+    it => ({ ask: 'Most likely cause:', opts: DIAG_OPTS.map(esc), a: it.a }));
+}
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
    Nothing passes through a server of ours. Without a key, every action builds a prompt to copy into any chat app. */
@@ -5463,6 +5695,7 @@ route();
     ['book3.js', typeof BOOK3_LESSONS !== 'undefined'],
     ['book4.js', typeof BOOK4_LESSONS !== 'undefined'],
     ['book5.js', typeof BOOK5_LESSONS !== 'undefined'],
+    ['book6.js', typeof BOOK6_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
