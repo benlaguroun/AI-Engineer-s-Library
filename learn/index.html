@@ -1093,6 +1093,16 @@ article.lesson .unlock-vols { grid-template-columns: repeat(auto-fill, minmax(22
 .uc-batch { display: flex; gap: 8px; align-items: center; margin: 4px 0 10px; font-size: 15px; }
 .widget .row-btns + .cf-grid { margin-top: 12px; }
 
+/* AI Engineer's Library: Volume 4 tools */
+.mf-verdict { margin: 8px 0; padding: 8px 12px; border-radius: 8px; border-left: 4px solid var(--line); background: var(--paper); }
+.mf-verdict.ok { border-left-color: #2E9E5B; } .mf-verdict.warn { border-left-color: #E5A73F; } .mf-verdict.no { border-left-color: #D9534F; }
+.qt-tab tr[data-i] { cursor: pointer; } .qt-tab tr.on td { background: var(--accent-soft); }
+.qt-bar { display: inline-block; width: 70px; height: 8px; margin-right: 8px; vertical-align: middle; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.qt-bar i { display: block; height: 100%; background: #7AA2FF; } .qt-bar.g i { background: #49C784; }
+.qt-note { margin: 10px 0 0; }
+@media (max-width: 480px) { .qt-bar { width: 36px; margin-right: 4px; } }
+.qt-tab td:first-child { white-space: nowrap; } @media (max-width: 480px) { .qt-bar { display: none; } }
+
 </style>
 </head>
 <body>
@@ -3600,6 +3610,22 @@ const BOOK3_LESSONS = [
 ];
 </script>
 <script>
+/* book4.js */
+/* Volume 4: outline only. The lessons are in the full edition. */
+const BOOK4_LESSONS = [
+  { id: 'b4-l1', title: 'Why run models yourself', minutes: 22, summary: 'The case for and against running open-weight models on hardware you control: privacy and data residency, predictable cost, offline use and stability, against lower quality, hardware and running costs, and the security work that becomes yours. A decision table for each Atlas tenant', locked: true },
+  { id: 'b4-l2', title: 'Open-weight families and licences', minutes: 22, summary: 'The open-weight models worth knowing in December 2026, from laptop-sized to server-only: Gemma 4, Qwen3.8 and Qwen4, gpt-oss, Llama 4 and the very large DeepSeek and Kimi models; dense and mixture-of-experts sizes; licences you can build a business on; and where to download safely', locked: true },
+  { id: 'b4-l3', title: 'Hardware: GPUs, Apple silicon and memory', minutes: 24, summary: 'What decides whether a model runs and how fast: memory size for the weights and the context, memory bandwidth for writing speed, NVIDIA and AMD GPUs, Apple silicon\u2019s unified memory, CPU-only machines, and a calculator for what fits your hardware', locked: true },
+  { id: 'b4-l4', title: 'Quantisation explained', minutes: 22, summary: 'Storing weights in fewer bits: what quantisation does, llama.cpp\u2019s measured sizes and speeds from 16-bit down to 2-bit, K-quants and I-quants, how much quality each level costs, quantising the context cache, and how to choose', locked: true },
+  { id: 'b4-l5', title: 'Ollama from zero to API', minutes: 26, summary: 'Installing Ollama, running and managing models from the command line, the context length and keep-alive defaults that surprise everyone, a Modelfile for Atlas, and calling local models from TypeScript with the same AI SDK code as Volume 3', locked: true },
+  { id: 'b4-l6', title: 'llama.cpp and GGUF', minutes: 22, summary: 'The engine underneath much of local AI: what llama.cpp and the GGUF file format are, installing it, serving any GGUF model from Hugging Face with llama-server, the flags that matter (context, GPU layers, parallel slots, API key, metrics), and when to choose it over Ollama', locked: true },
+  { id: 'b4-l7', title: 'OpenAI-compatible servers', minutes: 20, summary: 'Why almost every local server speaks the OpenAI chat completions protocol, reaching Ollama, llama.cpp and vLLM from one AI SDK package, the features that differ between servers, and testing a server before trusting it', locked: true },
+  { id: 'b4-l8', title: 'Speed: throughput, latency and batching', minutes: 22, summary: 'Measuring and improving local model speed: prompt processing versus generation, time to first token, tokens per second per user versus for the whole server, continuous batching and parallel slots, speculative decoding, and a benchmark script', locked: true },
+  { id: 'b4-l9', title: 'Serving a team securely', minutes: 24, summary: 'Turning a model on one machine into a service for many: why local model servers must never face the internet directly, private networks and a reverse proxy with authentication, keys on llama.cpp and vLLM and their limits, queues and limits, monitoring, updates and logs', locked: true },
+  { id: 'b4-l10', title: 'Local and hosted together', minutes: 22, summary: 'Combining the two halves: a routing policy by data sensitivity, quality and cost, a fallback rule that never sends private data out, comparing costs over a year, keeping one evaluation set for every model, and the Atlas architecture after Volume 4', locked: true }
+];
+</script>
+<script>
 /* app.js */
 /* ============ Library data ============ */
 /* A volume's lessons come from src/bookN.js. Volumes without a file yet show their planned chapters. */
@@ -3994,9 +4020,10 @@ function viewReview() {
 const PRACTICE_TABS = [
   ['bpe', 'Tokenizer (BPE)'], ['sampling', 'Sampling'], ['ctxbudget', 'Context budget'], ['tokencost', 'Token cost'], ['modelpick', 'Which model?'],
   ['promptlint', 'Prompt checker'], ['schemacheck', 'Schema checker'], ['ctxpack', 'Order and caching'], ['injection', 'Spot the injection'],
-  ['streamsim', 'Streaming'], ['retrysim', 'Retries'], ['errordrill', 'Which response?'], ['usagecost', 'Usage to cost']
+  ['streamsim', 'Streaming'], ['retrysim', 'Retries'], ['errordrill', 'Which response?'], ['usagecost', 'Usage to cost'],
+  ['memfit', 'What fits?'], ['quanttable', 'Quantisation'], ['loadcalc', 'Server load'], ['costcompare', 'Local or hosted cost']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4048,6 +4075,10 @@ function initWidgets(root) {
     if (t === 'retrysim') retrySimWidget(w);
     if (t === 'errordrill') errorDrillWidget(w);
     if (t === 'usagecost') usageCostWidget(w);
+    if (t === 'memfit') memFitWidget(w);
+    if (t === 'quanttable') quantTableWidget(w);
+    if (t === 'loadcalc') loadCalcWidget(w);
+    if (t === 'costcompare') costCompareWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -4672,6 +4703,115 @@ function usageCostWidget(w) {
   $$('select, input', w).forEach(el => el.addEventListener('input', draw));
   draw();
 }
+/* ============ Volume 4 tools ============ */
+
+/* bits per weight from llama.cpp tools/quantize/README.md (Llama 3.1 8B measurements) */
+const QUANTS = [
+  ['IQ2_M', 2.9294, 2.74, 787.68, 74.44, 'Large quality loss; only for very large models that otherwise do not fit'],
+  ['Q2_K', 3.1593, 2.95, 784.45, 79.85, 'Clearly more mistakes; last resort'],
+  ['Q3_K_M', 3.9960, 3.74, 783.44, 71.68, 'Noticeable loss; test carefully'],
+  ['IQ4_XS', 4.4597, 4.17, 771.80, 77.51, 'Close to Q4_K_M in quality, a little smaller'],
+  ['Q4_K_M', 4.8944, 4.58, 821.81, 71.93, 'The common default: small loss, big savings'],
+  ['Q5_K_M', 5.7036, 5.33, 758.69, 67.23, 'Very small loss'],
+  ['Q6_K', 6.5633, 6.14, 812.01, 58.67, 'Hard to tell from 8-bit'],
+  ['Q8_0', 8.5008, 7.95, 865.09, 50.93, 'Practically lossless'],
+  ['F16', 16.0005, 14.96, 923.49, 29.17, 'Full precision as trained (BF16/F16)']
+];
+
+/* What fits in memory */
+const KV_PRESETS = [['Classic dense, 8B class (Llama 3.1 8B design)', 128], ['Classic dense, 70B class (Llama 3.1 70B design)', 320], ['Custom (enter KB per token)', 0]];
+function memFitWidget(w) {
+  const id = uid('mf');
+  const num = (k, label, v, extra) => field(id + k, label, '<input id="' + id + k + '" type="number" min="0" step="any" value="' + v + '"' + (extra || '') + '>');
+  w.innerHTML = '<h4>What fits in memory?</h4><p class="hint">Weights = parameters \u00d7 bits per weight \u00f7 8. Context cache = KV size per token \u00d7 tokens \u00d7 parallel requests. Keep 20% headroom for the system. Newer models with sliding-window or hybrid attention often need much less KV per token than the classic designs: measure yours with <code>ollama ps</code>.</p>' +
+    '<div class="cf-grid">' + num('p', 'Total parameters (billions)', 8) + num('a', 'Active parameters (billions, MoE)', 8) +
+    field(id + 'q', 'Quantisation', '<select id="' + id + 'q">' + QUANTS.map((q, i) => '<option value="' + i + '"' + (q[0] === 'Q4_K_M' ? ' selected' : '') + '>' + q[0] + ' (' + q[1].toFixed(2) + ' bits)</option>').join('') + '</select>') +
+    field(id + 'k', 'KV cache per token', '<select id="' + id + 'k">' + KV_PRESETS.map((k, i) => '<option value="' + i + '">' + esc(k[0]) + '</option>').join('') + '</select>') +
+    num('kc', 'Custom KV (KB per token)', 64) + num('c', 'Context per request (tokens)', 32768) + num('n', 'Parallel requests', 1, ' min="1"') +
+    field(id + 't', 'KV cache type', '<select id="' + id + 't"><option value="1">f16 (default)</option><option value="0.53">q8_0</option></select>') +
+    num('m', 'Fast memory available (GB)', 16) + num('b', 'Memory bandwidth (GB/s, optional)', 0) + '</div><div class="mf-out" aria-live="polite"></div>';
+  const g = k => Math.max(0, +$('#' + id + k).value || 0);
+  const draw = () => {
+    const q = QUANTS[+$('#' + id + 'q').value], preset = KV_PRESETS[+$('#' + id + 'k').value];
+    $('#' + id + 'kc').closest('.field-in').style.display = preset[1] ? 'none' : '';
+    const kvKB = preset[1] || g('kc');
+    const weights = g('p') * q[1] / 8, kv = kvKB * 1024 * g('c') * Math.max(1, g('n')) * +$('#' + id + 't').value / 1e9;
+    const need = (weights + kv) / 0.8, mem = g('m'), fits = need <= mem;
+    const max = Math.max(need, mem) || 1, pct = v => (v / max * 100).toFixed(1) + '%';
+    const speed = g('b') ? g('b') / (Math.min(g('a') || g('p'), g('p')) * q[1] / 8) : 0;
+    $('.mf-out', w).innerHTML = '<div class="ctx-bar" role="img" aria-label="memory use"><i style="width:' + pct(weights) + ';background:#7AA2FF"></i><i style="width:' + pct(kv) + ';background:#E5A73F"></i><i style="width:' + pct(need - weights - kv) + ';background:#9AA6B2"></i></div>' +
+      '<div class="ctx-legend"><span><i style="background:#7AA2FF"></i>Weights ' + weights.toFixed(1) + ' GB</span><span><i style="background:#E5A73F"></i>Context cache ' + kv.toFixed(1) + ' GB</span><span><i style="background:#9AA6B2"></i>Headroom ' + (need - weights - kv).toFixed(1) + ' GB</span></div>' +
+      '<p class="mf-verdict ' + (fits ? 'ok' : 'no') + '"><b>' + (fits ? 'Fits' : 'Does not fit') + ':</b> needs about ' + need.toFixed(1) + ' GB with headroom, you have ' + mem + ' GB.' +
+      (fits ? '' : ' Try a smaller quantisation, a shorter context, fewer parallel requests, a q8_0 cache, or a smaller model. If it loads anyway, part of it will run on the CPU and slow down sharply.') + '</p>' +
+      (speed ? '<p class="hint">Writing-speed ceiling from bandwidth: about <b>' + speed.toFixed(0) + ' tokens/s</b> per pass (bandwidth \u00f7 active weight size). Real speeds are lower.</p>' : '');
+  };
+  $$('input, select', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Quantisation table (measured by llama.cpp) */
+function quantTableWidget(w) {
+  let sel = 4;
+  const maxSize = QUANTS[QUANTS.length - 1][2], maxTg = Math.max(...QUANTS.map(q => q[4]));
+  w.innerHTML = '<h4>Quantisation: size and speed</h4><p class="hint">Measured by the llama.cpp project for Llama 3.1 8B on one machine (tools/quantize/README.md). Size in GiB; writing speed in tokens per second at 128 tokens; prompt speed at 512 tokens. Select a row.</p><div class="qt-out"></div>';
+  const draw = () => {
+    const q = QUANTS[sel];
+    $('.qt-out', w).innerHTML = '<div class="tbl"><table class="t qt-tab"><thead><tr><th>Type</th><th>Bits</th><th>Size</th><th>Speed</th></tr></thead><tbody>' +
+      QUANTS.map((r, i) => '<tr class="' + (i === sel ? 'on' : '') + '" data-i="' + i + '" tabindex="0"><td><b>' + r[0] + '</b></td><td>' + r[1].toFixed(2) + '</td>' +
+        '<td><span class="qt-bar"><i style="width:' + (r[2] / maxSize * 100) + '%"></i></span>' + r[2].toFixed(2) + '</td>' +
+        '<td><span class="qt-bar g"><i style="width:' + (r[4] / maxTg * 100) + '%"></i></span>' + r[4].toFixed(1) + '</td></tr>').join('') + '</tbody></table></div>' +
+      '<p class="qt-note"><b>' + q[0] + ':</b> ' + esc(q[5]) + '. ' + (q[2] / QUANTS[8][2] * 100).toFixed(0) + '% of the 16-bit size, ' + (q[4] / QUANTS[8][4]).toFixed(1) + '\u00d7 its writing speed; prompt processing ' + q[3].toFixed(0) + ' tokens/s (16-bit: ' + QUANTS[8][3].toFixed(0) + ').</p>';
+    $$('tr[data-i]', w).forEach(tr => { const pick = () => { sel = +tr.dataset.i; draw(); }; tr.addEventListener('click', pick); tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
+  };
+  draw();
+}
+
+/* Can one server handle the load? */
+function loadCalcWidget(w) {
+  const id = uid('lc');
+  const num = (k, label, v) => field(id + k, label, '<input id="' + id + k + '" type="number" min="0" step="any" value="' + v + '">');
+  w.innerHTML = '<h4>Can one server handle the load?</h4><p class="hint">A rough capacity check from your own measurements (Lesson 4.8\u2019s benchmark, run with several parallel requests). It treats prompt processing and generation as sharing the server\u2019s time, which is a simplification: use it to spot clear overloads, then confirm with a real load test.</p>' +
+    '<div class="cf-grid">' + num('r', 'Requests per minute at peak', 12) + num('pi', 'Average prompt (tokens)', 2500) + num('po', 'Average answer (tokens)', 250) +
+    num('sp', 'Server prompt speed (tokens/s)', 800) + num('sg', 'Server total writing speed with batching (tokens/s)', 250) + num('su', 'Writing speed per user (tokens/s)', 35) + '</div><div class="lc-out" aria-live="polite"></div>';
+  const g = k => Math.max(0, +$('#' + id + k).value || 0);
+  const draw = () => {
+    const rps = g('r') / 60, busy = (g('sp') ? rps * g('pi') / g('sp') : 0) + (g('sg') ? rps * g('po') / g('sg') : 0);
+    const ttft = g('sp') ? g('pi') / g('sp') : 0, total = ttft + (g('su') ? g('po') / g('su') : 0);
+    const level = busy < 0.7 ? ['ok', 'Comfortable'] : busy <= 1 ? ['warn', 'Tight: queues will form at peaks'] : ['no', 'Overloaded: requests will queue and time out'];
+    $('.lc-out', w).innerHTML = '<div class="ctx-bar" role="img" aria-label="server busy ' + Math.round(busy * 100) + '%"><i style="width:' + Math.min(100, busy * 100) + '%;background:' + (busy < 0.7 ? '#49C784' : busy <= 1 ? '#E5A73F' : '#F2766B') + '"></i></div>' +
+      '<p class="mf-verdict ' + level[0] + '"><b>' + level[1] + '.</b> The server is busy about ' + Math.round(busy * 100) + '% of the time at peak.</p>' +
+      '<p>One request, with no queue: first word after about <b>' + ttft.toFixed(1) + ' s</b>, finished after about <b>' + total.toFixed(1) + ' s</b>.' +
+      (busy > 0.7 ? ' To add headroom: shorten prompts (the biggest lever locally), use a smaller or MoE model, add a second server, or send bulk work to a batch.' : '') + '</p>';
+  };
+  $$('input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Local or hosted: monthly cost */
+const HOSTED_FOR_COMPARE = [['Claude Haiku 5.5', 0.10, 0.50], ['GPT-6 Luna', 0.10, 0.50], ['Gemini Helium', 1.50, 7.50], ['Claude Sonnet 5.6', 2, 10], ['GPT-6.2 Sol', 2, 10]];
+function costCompareWidget(w) {
+  const id = uid('cc');
+  const num = (k, label, v) => field(id + k, label, '<input id="' + id + k + '" type="number" min="0" step="any" value="' + v + '">');
+  w.innerHTML = '<h4>Local or hosted: monthly cost</h4><p class="hint">Local: hardware spread over its life, plus electricity and any maintenance time you choose to count. Hosted: list prices per million tokens, December 2026, with no caching or batch discounts. It compares cost only: check quality with your evaluation set first.</p>' +
+    '<div class="cf-grid">' + num('in', 'Input tokens per day (millions)', 5) + num('out', 'Output tokens per day (millions)', 0.5) +
+    field(id + 'h', 'Hosted model', '<select id="' + id + 'h">' + HOSTED_FOR_COMPARE.map((m, i) => '<option value="' + i + '"' + (i === 3 ? ' selected' : '') + '>' + esc(m[0]) + ' ($' + m[1] + ' / $' + m[2] + ')</option>').join('') + '</select>') +
+    num('hw', 'Local hardware price (USD)', 4000) + num('y', 'Useful life (years)', 3) + num('wt', 'Average power draw (watts)', 350) + num('kwh', 'Electricity (USD per kWh)', 0.15) + num('mh', 'Maintenance (hours per month)', 2) + num('rate', 'Your hourly rate (USD)', 0) + '</div><div class="cc-out" aria-live="polite"></div>';
+  const g = k => Math.max(0, +$('#' + id + k).value || 0);
+  const draw = () => {
+    const m = HOSTED_FOR_COMPARE[+$('#' + id + 'h').value];
+    const hosted = (g('in') * m[1] + g('out') * m[2]) * 30;
+    const hwMonth = g('y') ? g('hw') / (g('y') * 12) : 0, power = g('wt') / 1000 * 24 * 30 * g('kwh'), labour = g('mh') * g('rate');
+    const local = hwMonth + power + labour, perDay = (g('in') * m[1] + g('out') * m[2]);
+    const breakEven = perDay > 0 ? local / 30 / perDay : 0;   // multiple of current volume where hosted cost equals local
+    $('.cc-out', w).innerHTML = '<div class="tbl"><table class="t"><tbody>' +
+      '<tr><td>Hosted (' + esc(m[0]) + ')</td><td><b>$' + hosted.toFixed(0) + '</b> per month</td></tr>' +
+      '<tr><td>Local</td><td><b>$' + local.toFixed(0) + '</b> per month (hardware $' + hwMonth.toFixed(0) + ' + electricity $' + power.toFixed(0) + (labour ? ' + time $' + labour.toFixed(0) : '') + ')</td></tr></tbody></table></div>' +
+      '<p class="mf-verdict ' + (local < hosted ? 'ok' : 'warn') + '"><b>' + (local < hosted ? 'Local is cheaper' : 'Hosted is cheaper') + '</b> at this volume' +
+      (perDay > 0 ? ': the two cost the same at about ' + (breakEven).toFixed(2) + '\u00d7 today\u2019s volume, assuming the local machine can serve it (check with the load calculator).' : '.') + '</p>';
+  };
+  $$('input, select', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
    Nothing passes through a server of ours. Without a key, every action builds a prompt to copy into any chat app. */
@@ -5171,6 +5311,7 @@ route();
     ['book1.js', typeof BOOK1_LESSONS !== 'undefined'],
     ['book2.js', typeof BOOK2_LESSONS !== 'undefined'],
     ['book3.js', typeof BOOK3_LESSONS !== 'undefined'],
+    ['book4.js', typeof BOOK4_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
