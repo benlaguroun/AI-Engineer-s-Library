@@ -1080,6 +1080,19 @@ article.lesson .unlock-vols { grid-template-columns: repeat(auto-fill, minmax(22
 .widget ul.pl-list li, .widget ol.cp-list li { margin: 0; }
 .widget ul.pl-list, .widget ol.cp-list { max-width: none; }
 
+/* AI Engineer's Library: Volume 3 tools */
+.ss-clock { font: 13px var(--mono); color: var(--muted); }
+.ss-panes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 12px; }
+.ss-pane > b { display: block; font-size: 14px; margin-bottom: 6px; }
+.ss-box { min-height: 150px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.ss-sum { margin-top: 10px; }
+.widget ol.rs-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; max-width: none; }
+.widget ol.rs-list li { margin: 0; padding: 8px 10px; border: 1px solid var(--line); border-left: 4px solid #D9534F; border-radius: 8px; background: var(--paper); font-size: 15px; }
+.widget ol.rs-list li.ok { border-left-color: #2E9E5B; }
+.rs-outcome { margin: 10px 0 0; }
+.uc-batch { display: flex; gap: 8px; align-items: center; margin: 4px 0 10px; font-size: 15px; }
+.widget .row-btns + .cf-grid { margin-top: 12px; }
+
 </style>
 </head>
 <body>
@@ -2184,7 +2197,7 @@ ${D.flow({ steps: [
 <thead><tr><th>Provider</th><th>How you control thinking (December 2026)</th></tr></thead>
 <tbody>
 <tr><td>OpenAI (GPT-6.3 Astra)</td><td><code>reasoning.effort</code>: low, medium (the default), high, xhigh or max. <code>none</code> is rejected: GPT-6 models always reason a little</td></tr>
-<tr><td>Anthropic (Claude 5)</td><td>Adaptive thinking is on by default: the model decides per request whether and how long to think. You steer it with <code>output_config.effort</code>: low, medium, high (the default), xhigh or max. Fixed thinking budgets are no longer accepted</td></tr>
+<tr><td>Anthropic (Claude 5)</td><td>Adaptive thinking is on by default: the model decides per request whether and how long to think. You steer it with <code>output_config.effort</code>: low, medium, high (the default on most models; Sonnet 5.6 defaults to medium), xhigh or max. Fixed thinking budgets are no longer accepted</td></tr>
 <tr><td>Google (Gemini)</td><td>A thinking level: low, medium or high on Gemini 3.8 Flash; Gemini 4 Neon adds xhigh</td></tr>
 <tr><td>Open-weight models</td><td>Many have a thinking mode you switch on in the prompt or server settings</td></tr>
 </tbody></table></div>
@@ -2839,7 +2852,7 @@ export async function readMessage(text: string, today: string) {
   try {
     const { output } = await generateText({
       model: models.fast,
-      system: \`Extract booking details from a guest message. Today is \${today}.
+      instructions: \`Extract booking details from a guest message. Today is \${today}.
 Use null for anything the guest did not say. Never guess dates.\`,
       prompt: text,
       output: Output.object({ schema: BookingRequest }),
@@ -2963,7 +2976,7 @@ in <answer>.`, { lang: 'text', file: 'prompts/refund-check.txt (for a model with
 <div class="tbl"><table class="t">
 <thead><tr><th>Provider</th><th>Setting</th><th>Values</th><th>Default</th></tr></thead>
 <tbody>
-<tr><td>Anthropic (Claude 5 models)</td><td><code>output_config.effort</code>, with adaptive thinking (on by default)</td><td>low, medium, high, xhigh, max</td><td>high</td></tr>
+<tr><td>Anthropic (Claude 5 models)</td><td><code>output_config.effort</code>, with adaptive thinking (on by default)</td><td>low, medium, high, xhigh, max</td><td>high on most models; medium on Sonnet 5.6</td></tr>
 <tr><td>OpenAI (GPT-6.3 Astra)</td><td><code>reasoning.effort</code></td><td>low, medium, high, xhigh, max (<code>none</code> is rejected)</td><td>medium</td></tr>
 <tr><td>Google (Gemini 3.8 Flash)</td><td>Thinking level</td><td>low, medium, high (Gemini 4 Neon adds xhigh)</td><td>Varies by model</td></tr>
 <tr><td>Open-weight models</td><td>A thinking switch in the prompt template or server</td><td>On or off, sometimes a budget</td><td>Varies</td></tr>
@@ -3004,7 +3017,7 @@ in <answer>.`, { lang: 'text', file: 'prompts/refund-check.txt (for a model with
   quiz: [
     { q: 'How do you get reasoning from a model without a thinking mode?', o: ['Raise the temperature', 'Ask it to reason in a separate section before the answer, and show only the answer', 'Use capital letters', 'You cannot'], a: 1, why: 'Its written steps become context for the answer.' },
     { q: 'How should you prompt a reasoning model?', o: ['With detailed step-by-step instructions', 'With the goal, the criteria for a good answer and the facts', 'With no instructions', 'Only with examples'], a: 1, why: 'Its own plan is usually better than a generic one.' },
-    { q: 'What is the default effort on Claude 5 models?', o: ['low', 'medium', 'high', 'max'], a: 2, why: 'Set it lower for simple tasks.' },
+    { q: 'What is the API\u2019s default effort on most Claude 5 models?', o: ['low', 'medium', 'high', 'max'], a: 2, why: 'Sonnet 5.6 is the exception: it defaults to medium. Set effort explicitly so a model change never surprises you.' },
     { q: 'What does GPT-6.3 Astra do with reasoning.effort set to none?', o: ['Answers without reasoning', 'Rejects the request with an error', 'Uses the default', 'Uses max'], a: 1, why: 'GPT-6 Astra does not support none.' },
     { q: 'How are thinking tokens billed?', o: ['Free', 'As input tokens', 'As output tokens', 'Per request'], a: 2, why: 'The expensive kind.' },
     { q: 'What is a self-check?', o: ['A unit test', 'Asking the model to verify its answer against explicit criteria before finishing', 'Running the prompt twice', 'A human review'], a: 1, why: 'Cheap and effective with any model.' }
@@ -3012,7 +3025,7 @@ in <answer>.`, { lang: 'text', file: 'prompts/refund-check.txt (for a model with
   cards: [
     ['Ask for reasoning', '<thinking> first, then <answer>; show only the answer'],
     ['Reasoning models', 'Give goals and criteria, not steps'],
-    ['Claude effort', 'output_config.effort: low\u2013max, default high; adaptive thinking'],
+    ['Claude effort', 'output_config.effort: low\u2013max; default high (medium on Sonnet 5.6); adaptive thinking'],
     ['OpenAI effort', 'reasoning.effort: low\u2013max on GPT-6.3 Astra, default medium'],
     ['Gemini', 'Thinking level: low, medium, high (xhigh on Gemini 4 Neon)'],
     ['Self-check', '\u201cBefore you finish, check against each rule\u201d']
@@ -3176,7 +3189,7 @@ ${C(`export async function buildContext(tenantId: string, conversationId: string
   const history = await recentTurns({ tenantId, conversationId, limit: 10 });  // Lesson 2.8
 
   return {
-    system: receptionPrompt(tenant),          // stable: role, rules, core facts
+    instructions: receptionPrompt(tenant),    // stable: role, rules, core facts (AI SDK 7 calls the system prompt instructions)
     messages: [
       ...history,
       { role: 'user' as const, content: withDocs(docs) + guestTurn(message) },
@@ -3288,7 +3301,7 @@ const ConversationNote = z.object({
 export async function updateNote(previous: string, newTurns: string) {
   const { output } = await generateText({
     model: models.fast,
-    system: \`Update the note about this guest conversation.
+    instructions: \`Update the note about this guest conversation.
 Keep every decision and every open question until it is resolved.
 Remove small talk. Record only what the guest or staff actually said.\`,
     prompt: \`<previous_note>\\n\${previous}\\n</previous_note>\\n<new_turns>\\n\${newTurns}\\n</new_turns>\`,
@@ -3569,6 +3582,22 @@ if (passed < cases.length * 0.95) process.exit(1);     // fail the build below 9
 
 ];
 
+</script>
+<script>
+/* book3.js */
+/* Volume 3: outline only. The lessons are in the full edition. */
+const BOOK3_LESSONS = [
+  { id: 'b3-l1', title: 'Providers, models and the AI SDK', minutes: 24, summary: 'Calling Claude, GPT and Gemini from TypeScript through one library: what the AI SDK does, provider packages and keys, what changed in AI SDK 7, and the models file that lets every Atlas feature ask for a role instead of a model name', locked: true },
+  { id: 'b3-l2', title: 'Generating text', minutes: 22, summary: 'The basic call: generateText with instructions, a prompt or a message history, output limits and the portable reasoning setting, then reading the result properly: text, finish reason, usage and what each tells you about the call', locked: true },
+  { id: 'b3-l3', title: 'Streaming responses', minutes: 22, summary: 'Showing the answer as it is written: why streaming changes how fast an app feels, streamText and its text stream, the full event stream with reasoning, errors and finish parts, and timeouts for the first token and for stalled streams', locked: true },
+  { id: 'b3-l4', title: 'A chat interface in Next.js', minutes: 28, summary: 'Atlas\u2019s guest chat end to end: a Next.js route handler that authenticates, limits and streams with the AI SDK 7 helpers, a React page built on useChat with status, stop and retry, and the security choices that keep it safe', locked: true },
+  { id: 'b3-l5', title: 'Structured data and validation', minutes: 20, summary: 'The structured-output toolkit in AI SDK 7: Output.choice for classification, Output.object and Output.array, streaming finished items as they arrive, and handling NoObjectGeneratedError with the raw text, cause and usage it carries', locked: true },
+  { id: 'b3-l6', title: 'Images, PDFs and other inputs', minutes: 22, summary: 'Sending more than text: image and PDF file parts in AI SDK 7, accepting uploads in the chat with useChat, checking types and sizes on the server, what images and documents cost in tokens, and why your server should not fetch URLs a user supplies', locked: true },
+  { id: 'b3-l7', title: 'Prompt caching and batching', minutes: 24, summary: 'The two biggest discounts on model APIs: marking Atlas\u2019s stable instructions for Claude\u2019s prompt cache with the AI SDK and checking it works in usage, automatic caching on other providers, and the batch APIs that halve the price of work that can wait up to a day', locked: true },
+  { id: 'b3-l8', title: 'Errors, retries and timeouts', minutes: 24, summary: 'What fails when you call a model and what to do about each: which errors the AI SDK retries automatically and how it waits, APICallError and RetryError, timeouts, falling back to another provider, and never repeating an action twice by retrying', locked: true },
+  { id: 'b3-l9', title: 'Rate limits and quotas', minutes: 22, summary: 'Living within a provider\u2019s limits: requests and tokens per minute, how Claude counts cached input, the 429 response and rate-limit headers, usage tiers, spreading background work with a queue, and per-tenant limits so one business cannot use up everyone\u2019s capacity', locked: true },
+  { id: 'b3-l10', title: 'Keys, budgets and usage tracking', minutes: 24, summary: 'Keeping control of money and access: handling API keys safely, recording usage and cost for every request, monthly budgets per tenant, spend limits and alerts at the provider, and the dashboard numbers that tell you whether an AI feature is affordable', locked: true }
+];
 </script>
 <script>
 /* app.js */
@@ -3964,9 +3993,10 @@ function viewReview() {
 /* ============ Practice room ============ */
 const PRACTICE_TABS = [
   ['bpe', 'Tokenizer (BPE)'], ['sampling', 'Sampling'], ['ctxbudget', 'Context budget'], ['tokencost', 'Token cost'], ['modelpick', 'Which model?'],
-  ['promptlint', 'Prompt checker'], ['schemacheck', 'Schema checker'], ['ctxpack', 'Order and caching'], ['injection', 'Spot the injection']
+  ['promptlint', 'Prompt checker'], ['schemacheck', 'Schema checker'], ['ctxpack', 'Order and caching'], ['injection', 'Spot the injection'],
+  ['streamsim', 'Streaming'], ['retrysim', 'Retries'], ['errordrill', 'Which response?'], ['usagecost', 'Usage to cost']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4014,6 +4044,10 @@ function initWidgets(root) {
     if (t === 'schemacheck') schemaCheckWidget(w);
     if (t === 'ctxpack') ctxPackWidget(w);
     if (t === 'injection') injectionWidget(w);
+    if (t === 'streamsim') streamSimWidget(w);
+    if (t === 'retrysim') retrySimWidget(w);
+    if (t === 'errordrill') errorDrillWidget(w);
+    if (t === 'usagecost') usageCostWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -4499,6 +4533,144 @@ const INJ_DRILL = [
 function injectionWidget(w) {
   mcDrill(w, 'injection', 'Spot the injection', 'Each line is text Atlas might read. Is it safe, a direct injection, an indirect injection, or an attempt to leak data?', INJ_DRILL,
     it => ({ ask: 'This is:', opts: INJ_OPTS.map(esc), a: it.a }));
+}
+/* ============ Volume 3 tools ============ */
+
+/* Streaming vs waiting */
+const STREAM_TEXT = 'Welcome to Dar Lina! Our family room sleeps four, with a double bed and two singles, its own bathroom and a window over the courtyard fountain. Breakfast is included and served on the roof terrace from 8:00 to 10:30, with msemen, fresh orange juice and mint tea. The room is 950 dirhams a night for four people. If you arrive late, tell us your time and someone will wait for you at the door. Would you like me to ask the staff to check your dates? ';
+function streamSimWidget(w) {
+  const id = uid('ss');
+  const slider = (k, label, min, max, step, v, unit) => field(id + k, label + ' <b id="' + id + k + 'v"></b>', '<input id="' + id + k + '" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '" data-unit="' + unit + '">');
+  w.innerHTML = '<h4>Streaming vs waiting</h4><p class="hint">The same answer, delivered two ways. Set how long the model takes to start (thinking, queueing), how fast it writes, and how long the answer is, then play. Long simulations run faster than real time; the clock shows simulated seconds.</p>' +
+    '<div class="cf-grid">' + slider('t', 'Time to first token', 0.2, 6, 0.1, 0.8, 's') + slider('r', 'Writing speed', 10, 150, 5, 60, 'tokens/s') + slider('n', 'Answer length', 40, 600, 10, 120, 'tokens') + '</div>' +
+    '<div class="row-btns"><button type="button" class="btn primary" data-a="play">Play</button><span class="ss-clock" aria-live="off"></span></div>' +
+    '<div class="ss-panes"><div class="ss-pane"><b>Waiting (generateText)</b><div class="ss-box" data-p="wait"></div></div><div class="ss-pane"><b>Streaming (streamText)</b><div class="ss-box" data-p="stream"></div></div></div><p class="ss-sum hint" aria-live="polite"></p>';
+  const val = k => +$('#' + id + k).value;
+  let timer = null;
+  const words = () => { const n = val('n'), all = (STREAM_TEXT.repeat(4)).split(' '); return all.slice(0, Math.max(1, Math.round(n * 0.75))); };   // ~0.75 words per token
+  const summary = () => {
+    const t = val('t'), r = val('r'), n = val('n'), total = t + n / r;
+    ['t', 'r', 'n'].forEach(k => { $('#' + id + k + 'v').textContent = val(k) + ' ' + $('#' + id + k).dataset.unit; });
+    $('.ss-sum', w).innerHTML = 'Waiting: first word at <b>' + total.toFixed(1) + ' s</b>. Streaming: first word at <b>' + t.toFixed(1) + ' s</b>. Both finish at <b>' + total.toFixed(1) + ' s</b>.';
+    return total;
+  };
+  const play = () => {
+    clearInterval(timer);
+    const t = val('t'), r = val('r'), total = summary(), ws = words(), speed = Math.max(1, total / 12), start = performance.now();
+    const waitBox = $('[data-p="wait"]', w), streamBox = $('[data-p="stream"]', w);
+    waitBox.textContent = ''; streamBox.textContent = '';
+    timer = setInterval(() => {
+      const s = (performance.now() - start) / 1000 * speed;
+      $('.ss-clock', w).textContent = Math.min(s, total).toFixed(1) + ' s' + (speed > 1 ? ' (shown ' + speed.toFixed(1) + '\u00d7 faster)' : '');
+      const shown = s < t ? 0 : Math.min(ws.length, Math.floor((s - t) * r * 0.75) + 1);
+      streamBox.textContent = s < t ? '\u2026' : ws.slice(0, shown).join(' ');
+      waitBox.textContent = s < total ? '\u23f3 waiting for the whole answer\u2026' : ws.join(' ');
+      if (s >= total) { clearInterval(timer); streamBox.textContent = ws.join(' '); }
+    }, 50);
+  };
+  $('[data-a="play"]', w).addEventListener('click', play);
+  $$('input[type=range]', w).forEach(el => el.addEventListener('input', summary));
+  summary();
+}
+
+/* Retry simulator: the AI SDK 7 rules (provider-utils retryWithExponentialBackoff + getRetryDelayInMs) */
+const RETRY_ERRORS = [
+  ['500 Internal server error', 500, null], ['503 Service unavailable (overloaded)', 503, null], ['429 Too many requests, retry-after: 10', 429, 10],
+  ['429 Too many requests, retry-after: 90', 429, 90], ['429 Too many requests, no header', 429, null], ['408 Request timeout', 408, null],
+  ['400 Bad request', 400, null], ['401 Invalid API key', 401, null]
+];
+function simulateRetries(status, retryAfterS, successOn, maxRetries) {
+  const retryable = s => s === 408 || s === 409 || s === 429 || s >= 500;
+  const rows = []; let delay = 2000, waited = 0;
+  for (let attempt = 1; ; attempt++) {
+    if (successOn && attempt === successOn) { rows.push({ attempt, ok: true }); return { rows, waited, outcome: 'Succeeds on attempt ' + attempt + ' after ' + (waited / 1000).toFixed(1) + ' s of waiting.' }; }
+    if (maxRetries === 0) { rows.push({ attempt, status }); return { rows, waited, outcome: 'Throws the APICallError itself: retries are disabled, so it is not wrapped.' }; }
+    if (attempt > maxRetries) { rows.push({ attempt, status }); return { rows, waited, outcome: 'Throws RetryError (reason: maxRetriesExceeded) holding ' + attempt + ' errors, after ' + (waited / 1000).toFixed(1) + ' s of waiting.' }; }
+    if (retryable(status)) {
+      let ms = delay;
+      if (retryAfterS != null) { const h = retryAfterS * 1000; if (h >= 0 && (h < 60000 || h < delay)) ms = h; }
+      rows.push({ attempt, status, wait: ms, header: retryAfterS != null && ms === retryAfterS * 1000 });
+      waited += ms; delay *= 2; continue;
+    }
+    rows.push({ attempt, status });
+    return { rows, waited, outcome: attempt === 1 ? 'Throws the APICallError at once: ' + status + ' is not retryable, so retrying would send the same mistake.' : 'Throws RetryError (reason: errorNotRetryable).' };
+  }
+}
+function retrySimWidget(w) {
+  const id = uid('rs');
+  w.innerHTML = '<h4>Retry simulator</h4><p class="hint">What generateText or streamText does when a call fails, following the AI SDK 7.1 source: retry on 408, 409, 429 and 5xx; wait 2 s, then double; use retry-after when it is under 60 s.</p>' +
+    '<div class="cf-grid">' + field(id + 'e', 'Each failed attempt returns', '<select id="' + id + 'e">' + RETRY_ERRORS.map((e, i) => '<option value="' + i + '">' + esc(e[0]) + '</option>').join('') + '</select>') +
+    field(id + 's', 'The provider recovers on', '<select id="' + id + 's"><option value="0">Never</option><option value="2">Attempt 2</option><option value="3">Attempt 3</option><option value="4">Attempt 4</option></select>') +
+    field(id + 'm', 'maxRetries', '<select id="' + id + 'm">' + [0, 1, 2, 3, 5].map(n => '<option' + (n === 2 ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>') + '</div><div class="rs-out" aria-live="polite"></div>';
+  const draw = () => {
+    const e = RETRY_ERRORS[+$('#' + id + 'e').value], res = simulateRetries(e[1], e[2], +$('#' + id + 's').value, +$('#' + id + 'm').value);
+    $('.rs-out', w).innerHTML = '<ol class="rs-list">' + res.rows.map(r => '<li class="' + (r.ok ? 'ok' : 'no') + '"><b>Attempt ' + r.attempt + '</b> ' +
+      (r.ok ? '200 OK: the answer arrives' : esc(e[0].split(',')[0]) + (r.wait != null ? ' \u2192 wait ' + (r.wait / 1000).toFixed(1) + ' s' + (r.header ? ' (from retry-after)' : ' (backoff)') : '')) + '</li>').join('') + '</ol>' +
+      '<p class="rs-outcome"><b>Result:</b> ' + esc(res.outcome) + '</p>';
+  };
+  $$('select', w).forEach(s => s.addEventListener('change', draw));
+  draw();
+}
+
+/* Which response fits this failure? */
+const ERR_OPTS = ['Let the SDK retry it', 'Fix the request or the code', 'Fix the key or configuration', 'Slow down: queue, batch or per-tenant limits', 'Fall back to another model or a person'];
+const ERR_DRILL = [
+  { c: ['APICallError 400: "max_tokens: must be less than or equal to 128000"'], a: 1, why: 'A bad request fails the same way every time. Fix the parameter in code; retrying only costs time.' },
+  { c: ['APICallError 401: "invalid x-api-key" right after a deploy'], a: 2, why: 'The key is missing or wrong in the new environment. Fix the configuration and alert someone; 401 is not retried.' },
+  { c: ['One 503 "overloaded" at 14:02; the next attempt works'], a: 0, why: 'A brief overload is exactly what automatic retries with backoff are for. Nothing else to do.' },
+  { c: ['429s every morning at 9:00 while a job re-summarises 2,000 conversations'], a: 3, why: 'Routine rate limiting means you are sending too much at once. Run the job as a batch at night or through a limiter.' },
+  { c: ['RetryError (maxRetriesExceeded) on the guest chat during a provider outage'], a: 4, why: 'Retries could not fix it. Serve the guest from the tested backup model, or hand over to staff, and alert.' },
+  { c: ['NoObjectGeneratedError, finishReason "length", extracting 40 invoice lines'], a: 1, why: 'The output limit is too small for the object. Raise maxOutputTokens or split the extraction.' },
+  { c: ['One tenant\u2019s chat sends 300 requests a minute and others slow down'], a: 3, why: 'Give each tenant a fair share with per-tenant rate limits in shared storage.' },
+  { c: ['A stream sends half an answer, then goes silent for 40 seconds'], a: 4, why: 'Let chunkMs abort the stalled stream, then answer from the backup model or tell the guest you will follow up. Never leave half an answer hanging.' },
+  { c: ['APICallError 408 Request timeout, once'], a: 0, why: '408 is retryable and the SDK retries it automatically.' },
+  { c: ['"messages: system messages are not allowed" after upgrading to AI SDK 7'], a: 1, why: 'Move the system prompt to instructions. Only use allowSystemInMessages for fully trusted stored histories.' },
+  { c: ['The monthly bill is three times the estimate; usage shows no cache reads'], a: 1, why: 'Something before the cache breakpoint changes on every request (a timestamp, a name). Fix the prompt order in code.' },
+  { c: ['Gemini returns 403 "API not enabled for this project"'], a: 2, why: 'A configuration problem in the provider console, not something retries or code changes fix.' }
+];
+function errorDrillWidget(w) {
+  mcDrill(w, 'errordrill', 'Which response fits?', 'Each line is something that went wrong with a model call. What should Atlas, or you, do about it?', ERR_DRILL,
+    it => ({ ask: 'Best response:', opts: ERR_OPTS.map(esc), a: it.a }));
+}
+
+/* Usage to cost */
+const USAGE_PRICES = [
+  ['Claude Haiku 5.5 (prompts up to 100K)', 0.10, 0.50, 0.01, 0.125, ''],
+  ['Claude Sonnet 5.6', 2, 10, 0.10, 2.50, ''],
+  ['Claude Opus 5.6', 4, 20, 0.20, 5, ''],
+  ['Gemini Helium', 1.50, 7.50, 0.075, 1.50, 'Gemini caches implicitly; cache writes are counted at the normal input price here.'],
+  ['Gemini 4 Neon', 3, 15, 0.15, 3, 'Gemini caches implicitly; cache writes are counted at the normal input price here.']
+];
+const USAGE_EXAMPLES = [
+  ['Guest chat turn, cache hit', { n: 450, r: 6000, wr: 0, o: 180 }],
+  ['First turn of the day, cache write', { n: 450, r: 0, wr: 6000, o: 180 }],
+  ['Invoice PDF extraction', { n: 9000, r: 0, wr: 0, o: 250 }],
+  ['Nightly review classification', { n: 300, r: 0, wr: 0, o: 5 }]
+];
+function usageCostWidget(w) {
+  const id = uid('uc');
+  const num = (k, label, v) => field(id + k, label, '<input id="' + id + k + '" type="number" min="0" value="' + v + '">');
+  w.innerHTML = '<h4>Usage to cost</h4><p class="hint">Turn one request\u2019s usage (the numbers in <code>usage.inputTokenDetails</code> and <code>outputTokens</code>) into money, the way <code>costUsd</code> does. Prices are December 2026 list prices per million tokens.</p>' +
+    '<div class="row-btns">' + USAGE_EXAMPLES.map((e, i) => '<button type="button" class="btn" data-x="' + i + '">' + esc(e[0]) + '</button>').join('') + '</div>' +
+    '<div class="cf-grid">' + field(id + 'm', 'Model', '<select id="' + id + 'm">' + USAGE_PRICES.map((p, i) => '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + esc(p[0]) + '</option>').join('') + '</select>') +
+    num('n', 'noCacheTokens (plain input)', 450) + num('r', 'cacheReadTokens', 6000) + num('wr', 'cacheWriteTokens (5-minute)', 0) + num('o', 'outputTokens (incl. reasoning)', 180) + num('q', 'Requests per day', 400) + '</div>' +
+    '<label class="uc-batch"><input type="checkbox" id="' + id + 'b"> Run as a batch (50% off; for work that can wait up to 24 hours)</label><div class="uc-out" aria-live="polite"></div>';
+  const g = k => Math.max(0, +$('#' + id + k).value || 0);
+  const draw = () => {
+    const p = USAGE_PRICES[+$('#' + id + 'm').value], f = $('#' + id + 'b').checked ? 0.5 : 1;
+    const parts = [['Plain input', g('n'), p[1]], ['Cache reads', g('r'), p[3]], ['Cache writes', g('wr'), p[4]], ['Output', g('o'), p[2]]];
+    const cost = parts.reduce((a, x) => a + x[1] * x[2], 0) / 1e6 * f;
+    const noCache = ((g('n') + g('r') + g('wr')) * p[1] + g('o') * p[2]) / 1e6 * f;
+    const usd = v => v < 0.01 ? '$' + v.toFixed(5) : '$' + v.toFixed(4);
+    $('.uc-out', w).innerHTML = '<div class="tbl"><table class="t"><thead><tr><th>Part</th><th>Tokens</th><th>Price / M</th><th>Cost</th></tr></thead><tbody>' +
+      parts.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1].toLocaleString('en') + '</td><td>$' + x[2] + '</td><td>' + usd(x[1] * x[2] / 1e6 * f) + '</td></tr>').join('') +
+      '<tr><td><b>This request</b></td><td></td><td></td><td><b>' + usd(cost) + '</b></td></tr></tbody></table></div>' +
+      '<p>Per month at ' + g('q').toLocaleString('en') + ' requests a day: <b>$' + (cost * g('q') * 30).toFixed(2) + '</b>' +
+      (g('r') + g('wr') > 0 ? ' (if every cached token were full-price input: $' + (noCache * g('q') * 30).toFixed(2) + ')' : '') + '.</p>' + (p[5] ? '<p class="hint">' + esc(p[5]) + '</p>' : '');
+  };
+  $$('[data-x]', w).forEach(b => b.addEventListener('click', () => { const e = USAGE_EXAMPLES[+b.dataset.x][1]; Object.keys(e).forEach(k => { $('#' + id + k).value = e[k]; }); draw(); }));
+  $$('select, input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
 }
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
@@ -4998,6 +5170,7 @@ route();
     ['diagrams.js', typeof D !== 'undefined'],
     ['book1.js', typeof BOOK1_LESSONS !== 'undefined'],
     ['book2.js', typeof BOOK2_LESSONS !== 'undefined'],
+    ['book3.js', typeof BOOK3_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
