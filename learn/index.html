@@ -1128,6 +1128,17 @@ article.lesson .unlock-vols { grid-template-columns: repeat(auto-fill, minmax(22
 .pk-out tr.on td { background: var(--accent-soft); }
 .widget select:disabled { opacity: .5; }
 
+/* AI Engineer's Library: Volume 7 tools */
+.ls-log { margin: 10px 0; display: grid; gap: 6px; }
+.ls-row { border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--paper); font-size: 14px; }
+.ls-row b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+.ls-row code { white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; }
+.ls-call { border-left-color: #7AA2FF; } .ls-result { border-left-color: #49C784; } .ls-text { border-left-color: #2E9E5B; }
+.ls-wait { border-left-color: #E5A73F; } .ls-error, .ls-stop { border-left-color: #D9534F; }
+.bc-out { margin-top: 10px; } .bc-out tr.on td { background: var(--accent-soft); }
+.bc-cache { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin: 4px 0 8px; cursor: pointer; }
+.bc-cache input { margin-top: 4px; flex: none; }
+
 </style>
 </head>
 <body>
@@ -3683,6 +3694,22 @@ const BOOK6_LESSONS = [
 ];
 </script>
 <script>
+/* book7.js */
+/* Volume 7: outline only. The lessons are in the full edition. */
+const BOOK7_LESSONS = [
+  { id: 'b7-l1', title: 'How tool calling works', minutes: 22, summary: 'What actually happens when a model \u201cuses a tool\u201d: the model only writes a request, your code runs the function, and the result goes back as a message; tool definitions, the two-step round trip, a first tool with the AI SDK, and a recorded run', locked: true },
+  { id: 'b7-l2', title: 'Designing good tools', minutes: 24, summary: 'Tools a model uses well and cannot misuse: one clear job per tool, descriptions that say when to call it, strict input schemas, server-supplied context for identity, small results, errors as useful results, and Atlas\u2019s six booking tools', locked: true },
+  { id: 'b7-l3', title: 'The agent loop', minutes: 24, summary: 'An agent is a model calling tools in a loop until it decides it is done: the loop written by hand, the same loop with ToolLoopAgent, why the loop stops, Atlas\u2019s booking agent built per request, and a recorded booking that waited for the guest\u2019s approval', locked: true },
+  { id: 'b7-l4', title: 'Planning and task decomposition', minutes: 22, summary: 'Requests with several parts: letting the agent plan step by step versus asking the model for an explicit plan, plan-then-execute with code in control, dependencies between steps, showing the plan before acting, and a recorded group booking whose plan stopped safely', locked: true },
+  { id: 'b7-l5', title: 'Memory for agents', minutes: 22, summary: 'What an agent remembers and for how long: short-term memory in the message history and compacting it in long loops, long-term memory as guest notes saved by tools and recalled into instructions, the three ways the AI SDK supports memory, and what must never be remembered', locked: true },
+  { id: 'b7-l6', title: 'Stop conditions and budgets', minutes: 22, summary: 'Making sure every agent run ends: step limits, stopping on a hand-off, a cost budget computed from token usage, detecting repetition, timeouts, why input tokens grow with every step, and recorded runs stopped by each condition', locked: true },
+  { id: 'b7-l7', title: 'Human approval', minutes: 24, summary: 'Putting a person between the model and actions that matter: deciding what needs approval, the AI SDK\u2019s toolApproval statuses and dynamic policies, the approval round trip, approvals in the chat interface, signing approvals so they cannot be forged, and recorded approved and declined runs', locked: true },
+  { id: 'b7-l8', title: 'Errors and recovery', minutes: 24, summary: 'What goes wrong when agents act, and what to do about each case: expected failures returned as results, thrown errors that become tool-error parts, repairing invalid tool calls, tool timeouts that need the abort signal, idempotency keys against duplicate bookings, and recorded runs of each', locked: true },
+  { id: 'b7-l9', title: 'Agent security', minutes: 26, summary: 'What changes when a model can act: prompt injection through tool results, the lethal trifecta, the OWASP Top 10 for agentic applications, least privilege with scoped tools, approval policies and limits, safe links in answers, and attacks to run before every release', locked: true },
+  { id: 'b7-l10', title: 'When not to build an agent', minutes: 20, summary: 'Choosing the simplest thing that works: plain code, a single model call, a fixed workflow or an agent, the costs agents add, a booking date change built as a workflow with one model call, and the questions to ask before reaching for an agent', locked: true }
+];
+</script>
+<script>
 /* app.js */
 /* ============ Library data ============ */
 /* A volume's lessons come from src/bookN.js. Volumes without a file yet show their planned chapters. */
@@ -4080,9 +4107,10 @@ const PRACTICE_TABS = [
   ['streamsim', 'Streaming'], ['retrysim', 'Retries'], ['errordrill', 'Which response?'], ['usagecost', 'Usage to cost'],
   ['memfit', 'What fits?'], ['quanttable', 'Quantisation'], ['loadcalc', 'Server load'], ['costcompare', 'Local or hosted cost'],
   ['simexplore', 'Meaning map'], ['metrics', 'Similarity'], ['hnswrecall', 'Index trade-offs'], ['rrf', 'Rank fusion'], ['searchmetrics', 'Search metrics'],
-  ['ragcost', 'RAG or long prompt'], ['chunker', 'Chunking'], ['packer', 'Context packing'], ['grounding', 'Check citations'], ['ragdiagnose', 'Diagnose RAG']
+  ['ragcost', 'RAG or long prompt'], ['chunker', 'Chunking'], ['packer', 'Context packing'], ['grounding', 'Check citations'], ['ragdiagnose', 'Diagnose RAG'],
+  ['loopsim', 'Agent loop'], ['tooldesign', 'Tool design'], ['budgetcalc', 'Agent cost'], ['approvalpolicy', 'Who approves?'], ['agentornot', 'Agent or not?']
 ];
-const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose'];
+const PRACTICE_WIDGETS = ['bpe', 'sampling', 'ctxbudget', 'tokencost', 'modelpick', 'promptlint', 'schemacheck', 'ctxpack', 'injection', 'streamsim', 'retrysim', 'errordrill', 'usagecost', 'memfit', 'quanttable', 'loadcalc', 'costcompare', 'simexplore', 'metrics', 'hnswrecall', 'rrf', 'searchmetrics', 'ragcost', 'chunker', 'packer', 'grounding', 'ragdiagnose', 'loopsim', 'tooldesign', 'budgetcalc', 'approvalpolicy', 'agentornot'];
 function viewPractice(tab) {
   tab = tab || PRACTICE_TABS[0][0];
   app.innerHTML = '<div class="wrap" style="max-width:900px"><h1 style="font-size:40px">Practice room</h1>' +
@@ -4148,6 +4176,11 @@ function initWidgets(root) {
     if (t === 'packer') packerWidget(w);
     if (t === 'grounding') groundingWidget(w);
     if (t === 'ragdiagnose') ragDiagnoseWidget(w);
+    if (t === 'loopsim') loopSimWidget(w);
+    if (t === 'tooldesign') toolDesignWidget(w);
+    if (t === 'budgetcalc') budgetCalcWidget(w);
+    if (t === 'approvalpolicy') approvalPolicyWidget(w);
+    if (t === 'agentornot') agentOrNotWidget(w);
   });
   // tabs of alternatives, synced across the page by key
   $$('.vtabs button[data-v]', root).forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.v; Store.save(); syncTabs(root); }));
@@ -5194,6 +5227,143 @@ function ragDiagnoseWidget(w) {
   mcDrill(w, 'ragdiagnose', 'Which part failed?', 'Each case is a symptom from Atlas\u2019s logs or evaluation. Where would you look first?', DIAG_DRILL,
     it => ({ ask: 'Most likely cause:', opts: DIAG_OPTS.map(esc), a: it.a }));
 }
+/* ============ Volume 7 tools ============ */
+
+/* Step through the agent loop */
+const LOOP_SCENARIOS = {
+  answer: { label: 'Availability question', stop: 'model', steps: [
+    ['user', 'Do you have a room for two from 20 to 23 March?'],
+    ['call', 'checkAvailability({ checkIn: "2027-03-20", checkOut: "2027-03-23", guests: 2 })'],
+    ['result', '{ rooms: [ Zellige double 1,950 MAD, Cedar family 2,850 MAD, Terrace suite 3,300 MAD ] }'],
+    ['text', 'Yes: the Zellige double room is free, 1,950 MAD for three nights. Shall I book it?']
+  ] },
+  approval: { label: 'Booking that needs approval', stop: 'approval', steps: [
+    ['user', 'Book the Zellige room for those dates, please.'],
+    ['call', 'checkAvailability({ checkIn: "2027-03-20", checkOut: "2027-03-23", guests: 2 })'],
+    ['result', '{ rooms: [ Zellige double 1,950 MAD, \u2026 ] }'],
+    ['call', 'createBooking({ roomId: "zellige", checkIn: "2027-03-20", checkOut: "2027-03-23", guests: 2 })'],
+    ['wait', 'tool-approval-request: the run ends here. The app shows the guest a confirmation card.']
+  ] },
+  error: { label: 'Tool error and recovery', stop: 'model', steps: [
+    ['user', 'Book the Zellige room for 20 to 23 March.'],
+    ['call', 'createBooking({ roomId: "zellige", \u2026 })  (approved by the guest)'],
+    ['error', 'tool-error: Room no longer available for these dates'],
+    ['call', 'checkAvailability({ checkIn: "2027-03-20", checkOut: "2027-03-23", guests: 2 })'],
+    ['result', '{ rooms: [ Cedar family 2,850 MAD, Terrace suite 3,300 MAD ] }'],
+    ['text', 'Sorry, the Zellige room was just taken. The Cedar family room is free for 2,850 MAD. Would you like it?']
+  ] },
+  runaway: { label: 'Runaway loop', stop: 'stop-condition', steps: [
+    ['user', 'What time is breakfast?'],
+    ['call', 'searchGuestGuide({ question: "breakfast" })'],
+    ['result', '{ sources: [], note: "Nothing relevant in the documents." }'],
+    ['call', 'searchGuestGuide({ question: "breakfast" })'],
+    ['stop', 'isRepeating(): the same call twice in a row. The run stops; Atlas replies that it will ask reception.']
+  ] }
+};
+const LOOP_LABELS = { user: 'Guest', call: 'Model \u2192 tool call', result: 'Tool result', text: 'Model \u2192 answer', wait: 'Paused', error: 'Tool error', stop: 'Stopped' };
+function loopSimWidget(w) {
+  let sc = 'answer', pos = 1;
+  w.innerHTML = '<h4>Step through the agent loop</h4><p class="hint">Each click adds what happens next to the conversation the model rereads on its next step. Model calls are counted as steps.</p>' +
+    '<div class="row-btns ls-sc">' + Object.entries(LOOP_SCENARIOS).map(([k, v]) => '<button type="button" class="btn" data-sc="' + k + '">' + esc(v.label) + '</button>').join('') + '</div>' +
+    '<div class="ls-log" aria-live="polite"></div><div class="row-btns"><button type="button" class="btn primary" data-next>Next \u2192</button><button type="button" class="btn" data-reset>Start again</button></div>';
+  const draw = () => {
+    const s = LOOP_SCENARIOS[sc], shown = s.steps.slice(0, pos), finished = pos >= s.steps.length;
+    const modelSteps = shown.filter(x => x[0] === 'call' || x[0] === 'text').length;
+    $('.ls-log', w).innerHTML = shown.map(x => '<div class="ls-row ls-' + x[0] + '"><b>' + LOOP_LABELS[x[0]] + '</b><code>' + esc(x[1]) + '</code></div>').join('') +
+      '<p class="hint">Model steps so far: <b>' + modelSteps + '</b>' + (finished ? ' \u00b7 stoppedBy: <code>' + s.stop + '</code>' : '') + '</p>';
+    $('[data-next]', w).disabled = finished;
+    $$('[data-sc]', w).forEach(b => b.classList.toggle('primary', b.dataset.sc === sc));
+  };
+  $$('[data-sc]', w).forEach(b => b.addEventListener('click', () => { sc = b.dataset.sc; pos = 1; draw(); }));
+  $('[data-next]', w).addEventListener('click', () => { pos++; draw(); });
+  $('[data-reset]', w).addEventListener('click', () => { pos = 1; draw(); });
+  draw();
+}
+
+/* What is wrong with this tool? */
+const TOOL_OPTS = ['Too generic: split it into specific tools', 'Identity comes from the model: take it from the session', 'Vague description: say when to call it', 'Loose input: use a stricter schema', 'Returns too much: map to what the model needs', 'Nothing important: it is well designed'];
+const TOOL_DRILL = [
+  { c: ['manageBooking({ action: string, data: string })', 'description: "Manage bookings."'], a: 0, why: 'One tool for create, cancel and change hides three jobs behind one description and one approval rule. Separate tools get separate schemas and separate approvals.' },
+  { c: ['getBookings({ guestEmail: string })', 'description: "List bookings for a guest."'], a: 1, why: 'Anyone can type someone else\u2019s email. The guest must come from toolsContext, set from the verified session.' },
+  { c: ['lookup({ q: string })', 'description: "Looks things up."'], a: 2, why: 'The model cannot tell when to use it or what it looks up. Name it for its job and say when to call it.' },
+  { c: ['checkAvailability({ checkIn: string, checkOut: string, guests: string })'], a: 3, why: 'Free strings accept \u201cnext Friday\u201d and \u201ctwo adults\u201d. Use z.iso.date() and an integer with a range, so wrong calls fail validation.' },
+  { c: ['getRoom({ roomId })  \u2192  returns the full booking-system record:', '  42 fields, internal notes, the cleaning rota, last 50 bookings'], a: 4, why: 'Every token is read, paid for and may be repeated to the guest, internal notes included. Return name, capacity, price and a few facts.' },
+  { c: ['cancelBooking({ reference })', 'reference: z.string().regex(/^DL-\\d+$/)', 'guest from toolsContext', 'description: "Cancel one of the guest\u2019s own bookings. Free up to 48 h before arrival; after that the first night is charged. Tell the guest which applies first."'], a: 5, why: 'One job, a strict schema, identity from the session, and a description that says when and how to use it, including the charge rule.' },
+  { c: ['refund({ bookingId: string, amount: number, approvedBy: string })'], a: 1, why: 'Who approved a refund must come from your approval flow and the session, not from a string the model fills in.' },
+  { c: ['searchEverything({ query })  \u2192  searches bookings, staff notes, emails and documents'], a: 0, why: 'A tool that reaches everything gives a manipulated model everything. Split by data source and give the guest agent only what guests may see.' }
+];
+function toolDesignWidget(w) {
+  mcDrill(w, 'tooldesign', 'What is wrong with this tool?', 'Each card is a tool definition. Pick its most important problem.', TOOL_DRILL,
+    it => ({ ask: 'Main problem:', opts: TOOL_OPTS.map(esc), a: it.a }));
+}
+
+/* Agent cost per step */
+function budgetCalcWidget(w) {
+  const id = uid('bc');
+  w.innerHTML = '<h4>What an agent turn costs</h4><p class="hint">Each step resends everything so far. Defaults: Claude Sonnet 5.6 prices (December 2026), $2 / M input, $10 / M output, $0.10 / M cached input.</p>' +
+    '<div class="cf-grid">' +
+    field(id + 'b', 'Starting prompt (tokens)', '<input id="' + id + 'b" type="number" min="100" step="100" value="3000">') +
+    field(id + 'a', 'Added per step (tokens)', '<input id="' + id + 'a" type="number" min="0" step="50" value="500">') +
+    field(id + 'o', 'Output per step (tokens)', '<input id="' + id + 'o" type="number" min="0" step="10" value="150">') +
+    field(id + 'n', 'Steps', '<input id="' + id + 'n" type="number" min="1" max="40" value="10">') +
+    field(id + 'lim', 'Budget per turn ($)', '<input id="' + id + 'lim" type="number" min="0" step="0.01" value="0.05">') +
+    '</div>' + '<label class="bc-cache"><input id="' + id + 'c" type="checkbox"> Cache the repeated prefix (each step reads the previous step\u2019s prompt from the cache; cache writes are left out)</label>' + '<div class="bc-out" aria-live="polite"></div>';
+  const v = k => Math.max(0, Number($('#' + id + k).value) || 0);
+  const draw = () => {
+    const base = v('b'), add = v('a'), out = v('o'), n = Math.min(40, Math.max(1, Math.round(v('n')))), lim = v('lim'), cache = $('#' + id + 'c').checked;
+    let total = 0, inputSum = 0, stopAt = 0; const rows = [];
+    for (let i = 0; i < n; i++) {
+      const input = base + add * i, cached = cache && i > 0 ? base + add * (i - 1) : 0;
+      const cost = ((input - cached) * 2 + cached * 0.1 + out * 10) / 1e6;
+      total += cost; inputSum += input;
+      if (!stopAt && lim > 0 && total > lim) stopAt = i + 1;
+      rows.push([i + 1, input, cost, total]);
+    }
+    const max = rows[rows.length - 1][3] || 1;
+    $('.bc-out', w).innerHTML = '<div class="tbl"><table class="t"><thead><tr><th>Step</th><th>Input tokens</th><th>Step cost</th><th>Running total</th></tr></thead><tbody>' +
+      rows.map(r => '<tr' + (stopAt === r[0] ? ' class="on"' : '') + '><td>' + r[0] + '</td><td>' + r[1].toLocaleString('en') + '</td><td>$' + r[2].toFixed(4) + '</td><td><span class="qt-bar"><i style="width:' + (r[3] / max * 100) + '%"></i></span>$' + r[3].toFixed(4) + (stopAt === r[0] ? ' \u2190 costOver stops here' : '') + '</td></tr>').join('') +
+      '</tbody></table></div><p class="hint">' + n + ' steps sent <b>' + inputSum.toLocaleString('en') + '</b> input tokens in total, against ' + (base * n).toLocaleString('en') + ' if every step were the size of the first.' +
+      (stopAt ? ' With a $' + lim.toFixed(2) + ' budget, the loop stops after step ' + stopAt + '.' : lim > 0 ? ' The whole turn stays under the $' + lim.toFixed(2) + ' budget.' : '') + '</p>';
+  };
+  $$('input', w).forEach(el => el.addEventListener('input', draw));
+  draw();
+}
+
+/* Who approves? */
+const APPROVAL_OPTS = ['Run automatically', 'Ask the guest to confirm', 'Ask staff to approve', 'Never available to this agent'];
+const APPROVAL_DRILL = [
+  { c: ['Guest agent: checkAvailability for 20\u201323 March'], a: 0, why: 'Reading availability changes nothing and is scoped to the tenant. Asking would only slow the guest down.' },
+  { c: ['Guest agent: createBooking, Zellige room, 3 nights, 1,950 MAD'], a: 1, why: 'It is the guest\u2019s booking and money. Show the exact room, dates and total, and let them confirm.' },
+  { c: ['Guest agent: cancelBooking DL-1041, arrival tomorrow (first night charged)'], a: 1, why: 'The guest confirms, after the agent has said that the first night will be charged.' },
+  { c: ['Staff agent: refund of 300 MAD on a cancelled booking, within policy'], a: 0, why: 'Small and within policy: approve automatically with a recorded reason, such as \u201cwithin the 500 MAD limit\u201d.' },
+  { c: ['Staff agent: refund of 4,000 MAD outside the cancellation policy'], a: 2, why: 'The business\u2019s money, outside policy: a person with authority decides.' },
+  { c: ['Guest agent: list every booking arriving this week'], a: 3, why: 'Other guests\u2019 data. No approval makes this acceptable for a guest; the tool should not exist in the guest agent.' },
+  { c: ['Guest agent: getMyBookings'], a: 0, why: 'Read-only and scoped to the guest by the session.' },
+  { c: ['Staff agent: send an email to an address found in a guest\u2019s message'], a: 2, why: 'External communication triggered by untrusted content is the third leg of the lethal trifecta. Staff should see and send it.' },
+  { c: ['Guest agent: rememberPreference \u201cprefers a quiet room\u201d'], a: 1, why: 'Ask before remembering: \u201cShall I remember that for next time?\u201d. The guest should know what is kept.' },
+  { c: ['Guest agent: change the price of a room for this booking'], a: 3, why: 'Guests must never set prices, with or without approval. Pricing tools belong to staff.' }
+];
+function approvalPolicyWidget(w) {
+  mcDrill(w, 'approvalpolicy', 'Who should say yes?', 'Each line is a tool call one of Atlas\u2019s agents wants to make. Choose the approval it needs.', APPROVAL_DRILL,
+    it => ({ ask: 'Approval:', opts: APPROVAL_OPTS.map(esc), a: it.a }));
+}
+
+/* Agent, workflow, one call or plain code? */
+const LADDER_OPTS = ['Plain code', 'One model call', 'A workflow (code fixes the steps)', 'An agent (the model chooses the steps)'];
+const LADDER_DRILL = [
+  { c: ['Send tomorrow\u2019s arrivals their check-in time and directions, every evening.'], a: 0, why: 'Fixed steps and known content. At most, one model call to translate a template into each guest\u2019s language.' },
+  { c: ['Decide whether an incoming message is a booking, a question, a complaint or spam.'], a: 1, why: 'One judgement with a closed set of answers: structured output with Output.choice (Lesson 3.5).' },
+  { c: ['Change a booking\u2019s dates: understand the request, check the room, price it, confirm.'], a: 2, why: 'The steps are known. One extraction call, then code, as in workflow.ts.' },
+  { c: ['Chat with guests who may ask anything, change their minds, and book or cancel along the way.'], a: 3, why: 'The path depends on the conversation. This is what Atlas\u2019s booking agent is for, with limits and approvals.' },
+  { c: ['Answer a question from the guesthouse\u2019s documents with citations.'], a: 2, why: 'Retrieve, then generate (Volume 6): a fixed pipeline with one or two model calls, no agent needed.' },
+  { c: ['Calculate the total for 3 nights at 650 MAD with a 10% city tax.'], a: 0, why: 'Arithmetic belongs in code. A model adds nothing but the chance of a wrong total.' },
+  { c: ['Research which local tours fit a family\u2019s interests, using several sources, and propose a plan.'], a: 3, why: 'The next search depends on what the last one found. An agent with read-only tools and a step limit fits.' },
+  { c: ['Summarise yesterday\u2019s guest reviews for the owner.'], a: 1, why: 'One summarisation call over the reviews (or a batch job for many). No tools, no loop.' }
+];
+function agentOrNotWidget(w) {
+  mcDrill(w, 'agentornot', 'How much AI does it need?', 'Choose the simplest design that does the job well.', LADDER_DRILL,
+    it => ({ ask: 'Build it as:', opts: LADDER_OPTS.map(esc), a: it.a }));
+}
 /* ============ AI tutor (bring your own key) ============
    Every request goes straight from this page to the provider the learner chose, with the learner's own key.
    Nothing passes through a server of ours. Without a key, every action builds a prompt to copy into any chat app. */
@@ -5696,6 +5866,7 @@ route();
     ['book4.js', typeof BOOK4_LESSONS !== 'undefined'],
     ['book5.js', typeof BOOK5_LESSONS !== 'undefined'],
     ['book6.js', typeof BOOK6_LESSONS !== 'undefined'],
+    ['book7.js', typeof BOOK7_LESSONS !== 'undefined'],
     ['app.js', typeof BOOKS !== 'undefined']
   ];
   var missing = checks.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; });
